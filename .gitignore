@@ -1,0 +1,12 @@
+node_modules
+.nuxt
+.nitro
+.cache
+.output
+.env
+dist
+logs
+*.log
+.DS_Store
+.idea
+.vscode

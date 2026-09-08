@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/*
+ * The Findex design system.
+ *
+ * Ported from the old application's Tailwind theme rather than reinvented -
+ * the palette, the type scale and the green/red rate convention are all
+ * established brand, and the rebuild is not a redesign. What changes here is
+ * that the tokens are now the single source: no page hard-codes a hex value,
+ * and a component that needs a colour takes it from this list or the list
+ * grows on purpose.
+ */
+@theme {
+    --font-sans: "FreeSans", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Montserrat", var(--font-sans);
+    --font-numeric: ui-monospace, "SF Mono", Menlo, monospace;
+
+    /* Brand */
+    --color-primary: #607e34;
+    --color-primary-dark: #4c6529;
+    --color-accent-yellow: #f1cb40;
+    --color-accent-blue: #005fb9;
+    --color-accent-blue-dark: #004a91;
+
+    /*
+     * The buy side is primary green, the sell side is this red - the
+     * convention every currency board in the country uses. Named rather than
+     * inlined so the two sides stay in step wherever a rate is shown.
+     */
+    --color-accent-red: #ba1a1a;
+
+    /* Neutrals */
+    --color-ink: #161515;
+    --color-body-text: #262626;
+    --color-muted: #676767;
+    --color-subtle: #a6a6a6;
+    --color-border-muted: #b3b3b3;
+    --color-border-subtle: #e2e3db;
+    --color-placeholder: #d9d9d9;
+    --color-surface: #ffffff;
+    --color-surface-alt: #f9faf1;
+    --color-surface-container: #eeeee6;
+    --color-surface-container-low: #f4f4eb;
+
+    /*
+     * A sitewide bump over Tailwind's defaults. The old site raised these
+     * because the Armenian faces read smaller than Latin ones at the same
+     * nominal size, and body copy at 16px was genuinely hard to read.
+     */
+    --text-xs: 0.9375rem;
+    --text-xs--line-height: 1.25rem;
+    --text-sm: 1rem;
+    --text-sm--line-height: 1.5rem;
+    --text-base: 1.125rem;
+    --text-base--line-height: 1.75rem;
+    --text-lg: 1.25rem;
+    --text-lg--line-height: 1.875rem;
+    --text-xl: 1.4375rem;
+    --text-xl--line-height: 2rem;
+    --text-2xl: 1.75rem;
+    --text-2xl--line-height: 2.25rem;
+    --text-3xl: 2.125rem;
+    --text-3xl--line-height: 2.5rem;
+    --text-4xl: 2.5rem;
+    --text-4xl--line-height: 2.75rem;
+
+    /* One container width, one card radius, one section rhythm. */
+    --container-findex: 80rem;
+    --radius-card: 0.75rem;
+}
+
+@layer base {
+    body {
+        @apply bg-surface text-body-text font-sans antialiased;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-heading text-ink;
+        text-wrap: balance;
+    }
+
+    /* Rates are read in columns. Digits must not jitter between rows. */
+    .tabular {
+        font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-primary;
+    }
+}
