@@ -8,6 +8,7 @@ const nav = computed(() => [
   { to: localePath('/organizations'), label: t('nav.organizations') },
   { to: localePath('/banks'), label: t('nav.banks') },
   { to: localePath('/tourism'), label: t('nav.travel') },
+  { to: localePath('/exchange'), label: t('nav.exchange') },
   { to: localePath('/articles'), label: t('nav.articles') },
 ])
 

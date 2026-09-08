@@ -372,6 +372,77 @@ export interface PartnerResponseView {
   }
 }
 
+export interface ExchangeOptions {
+  data: {
+    currencies: Array<{ code: string, minimum: number | null }>
+    cities: string[]
+    valid_for: string[]
+    directions: string[]
+  }
+  meta: { default_valid_for: string }
+}
+
+export interface ExchangeRequest {
+  id: number
+  /** Short and spoken - read out at a counter, not copied and pasted. */
+  code: string
+  currency: string
+  amount: string
+  rate_field: string
+  direction: 'selling' | 'buying'
+  preferred_city: string | null
+  notes: string | null
+  expires_at: string | null
+  is_open: boolean
+  created_at: string | null
+}
+
+export interface ExchangeOffer {
+  id: number
+  /** An office is a letter until its offer is accepted. */
+  letter: string | null
+  status: 'pending' | 'responded' | 'declined' | 'accepted'
+  posted_rate: string | null
+  offered_rate: string | null
+  /** How much better than the office's own board. */
+  improvement: string | null
+  total_amd: string | null
+  reply_text: string | null
+  responded_at: string | null
+  organization: { slug: string, name: string } | null
+  is_accepted: boolean
+  accepted_at: string | null
+  outcome: string | null
+}
+
+export interface ExchangeRequestView {
+  data: ExchangeRequest
+  meta: {
+    offers: ExchangeOffer[]
+    progress: { contacted: number, quoted: number, declined: number }
+    accepted_id: number | null
+  }
+}
+
+export interface ExchangeOfficeView {
+  data: {
+    organization: { slug: string, name: string }
+    status: string
+    request: {
+      code: string
+      currency: string
+      amount: string
+      office_side: 'buying' | 'selling'
+      preferred_city: string | null
+      notes: string | null
+      expires_at: string | null
+    }
+    your_posted_rate: string | null
+    your_offer: ExchangeOffer
+  }
+  meta: { is_open: boolean, seconds_left: number }
+}
+
 export type MortgageRateBasis = 'apr' | 'nominal' | 'none'
 
 /**

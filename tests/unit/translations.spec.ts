@@ -94,6 +94,8 @@ describe('translations', () => {
       ...[1, 2, 3].flatMap(n => [`travel.step_title_${n}`, `travel.how_${n}_title`, `travel.how_${n}_body`]),
       ...['free', 'once', 'compare'].map(o => `travel.hero_point_${o}`),
       'travel.hotel.any', 'travel.hotel.stars',
+      ...['15m', '30m', '1h'].map(w => `exchange.window.${w}`),
+      'exchange.office_buying', 'exchange.office_selling',
       ...['rate_only', 'rate_varies', 'floating', 'subsidy', 'promo', 'promo_expired', 'stale']
         .flatMap(badge => [`mortgages.badge.${badge}`, `mortgages.badge_hint.${badge}`]),
       ...['sell', 'buy'].map(intent => `rates.intent_${intent}`),
