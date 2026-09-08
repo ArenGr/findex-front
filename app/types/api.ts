@@ -242,6 +242,42 @@ export interface RateHighlights {
   }
 }
 
+export interface ArticleWriter {
+  slug: string
+  name: string
+  initials: string
+  expertise: string | null
+}
+
+/**
+ * An article. `body` and `edited_by` are present on the detail endpoint only -
+ * a card does not need the whole piece, and a list of them needs it less.
+ *
+ * `body` is plain text with paragraphs separated by blank lines, never HTML.
+ */
+export interface Article {
+  slug: string
+  title: string
+  excerpt: string | null
+  summary: string
+  language: Locale
+  featured_image_url: string | null
+  published_at: string | null
+  reading_minutes: number
+  writer: ArticleWriter
+  body?: string
+  edited_by?: string | null
+}
+
+export interface ArticleList {
+  data: Article[]
+  meta: {
+    language: Locale | null
+    available_languages: Locale[]
+  }
+  pagination: Pagination
+}
+
 /** What the board can be narrowed by, built from what actually exists. */
 export interface RateFilterOptions {
   currencies: Currency[]

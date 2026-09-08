@@ -1,12 +1,21 @@
 <script setup lang="ts">
-import type { RateHighlights } from '~/types/api'
+import type { ArticleList, RateHighlights } from '~/types/api'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
 
 const { data: highlights } = await useApiData<RateHighlights>(
   'rate-highlights',
   '/rates/highlights',
+)
+
+// Four of the most recent articles in the reader's own language. An article is
+// written in one language and never translated, so an English piece on the
+// Armenian home page would be one nobody there can read.
+const { data: news } = await useApiData<ArticleList>(
+  'home-articles',
+  '/articles',
+  () => ({ language: locale.value, limit: 4 }),
 )
 
 useFindexSeo({
@@ -52,5 +61,7 @@ useJsonLd({
       :highlights="highlights.data"
       :intent="highlights.meta.intent"
     />
+
+    <NewsSection :articles="news?.data ?? []" />
   </div>
 </template>

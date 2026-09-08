@@ -15,12 +15,29 @@ export function useFindexSeo(options: {
   /** Private or duplicated pages. Defaults to indexable. */
   noindex?: boolean
   type?: 'website' | 'article'
+  /**
+   * Force the canonical to one locale, for content that exists in a single
+   * language whatever prefix it is reached under.
+   *
+   * An article is written once, in one language, but every locale prefix
+   * serves it - so /hy/articles/x, /en/articles/x and /ru/articles/x are the
+   * same words three times. Pointing all three at the language it was actually
+   * written in is the difference between one page and two duplicates.
+   */
+  canonicalLocale?: string
+  /**
+   * Suppress the hreflang set for content with no translations. Claiming an
+   * English alternate for an article that only exists in Armenian tells a
+   * crawler to expect a translation it will never find.
+   */
+  alternates?: boolean
 }) {
   const config = useRuntimeConfig()
   const { locale, locales } = useI18n()
   const site = config.public.siteUrl
 
   const url = `${site}/${locale.value}${options.path}`
+  const canonical = `${site}/${options.canonicalLocale ?? locale.value}${options.path}`
   const image = options.image ?? `${site}/og-default.png`
 
   useSeoMeta({
@@ -42,19 +59,25 @@ export function useFindexSeo(options: {
   useHead({
     link: [
       /*
-       * Self-referencing canonical. The rate pages take filter parameters and
-       * every combination is a distinct URL a crawler can reach; without this
-       * they compete with each other for the same content.
+       * Canonical. Usually self-referencing - the rate pages take filter
+       * parameters and every combination is a distinct URL a crawler can
+       * reach, so without this they compete with each other for the same
+       * content. Single-language content points every prefix at its own
+       * language instead; see canonicalLocale.
        */
-      { rel: 'canonical', href: url },
+      { rel: 'canonical', href: canonical },
 
       // Reproduces what the old layout built by hand, including x-default.
-      ...locales.value.map((l) => ({
-        rel: 'alternate',
-        hreflang: typeof l === 'string' ? l : l.language ?? l.code,
-        href: `${site}/${typeof l === 'string' ? l : l.code}${options.path}`,
-      })),
-      { rel: 'alternate', hreflang: 'x-default', href: `${site}/hy${options.path}` },
+      ...(options.alternates === false
+        ? []
+        : [
+            ...locales.value.map(l => ({
+              rel: 'alternate',
+              hreflang: typeof l === 'string' ? l : l.language ?? l.code,
+              href: `${site}/${typeof l === 'string' ? l : l.code}${options.path}`,
+            })),
+            { rel: 'alternate', hreflang: 'x-default', href: `${site}/hy${options.path}` },
+          ]),
     ],
   })
 }

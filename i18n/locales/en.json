@@ -7,7 +7,8 @@
     "about": "About",
     "faq": "FAQ",
     "terms": "Terms",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "articles": "Articles"
   },
   "rates": {
     "all_heading": "Exchange Rates",
@@ -201,5 +202,20 @@
       "meta_title": "Insurance Companies in Armenia — Findex",
       "meta_description": "Browse insurance companies in Armenia partnered with Findex, and read real customer reviews before requesting a quote."
     }
+  },
+  "articles": {
+    "heading": "Articles",
+    "subheading": "Guides and analysis from Findex's writers on rates, banking, insurance and travel in Armenia.",
+    "meta": "Guides and analysis on exchange rates, banking, insurance and travel in Armenia, written by Findex's own writers.",
+    "empty": "Nothing published yet. Check back soon.",
+    "by": "By",
+    "edited_by": "edited by {name}",
+    "reading_time": "{count} min read",
+    "back_to_index": "All articles",
+    "related_heading": "Read next",
+    "pagination_label": "Pages of articles",
+    "news_heading": "Latest from Findex",
+    "news_subtitle": "Guides and analysis from our writers.",
+    "view_all": "All articles"
   }
 }
