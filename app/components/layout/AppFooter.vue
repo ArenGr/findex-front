@@ -3,11 +3,19 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const year = new Date().getFullYear()
 
+/*
+ * Only pages that exist.
+ *
+ * About, FAQ, Terms and Privacy are still on the old site and have not been
+ * migrated yet - linking to them from here would put four dead links on every
+ * page. They go back into this list when their pages land, and nuxt.config
+ * already has the prerender rules waiting for them.
+ */
 const links = computed(() => [
-  { to: localePath('/about'), label: t('nav.about') },
-  { to: localePath('/faq'), label: t('nav.faq') },
-  { to: localePath('/terms'), label: t('nav.terms') },
-  { to: localePath('/privacy'), label: t('nav.privacy') },
+  { to: localePath('/rates'), label: t('nav.rates') },
+  { to: localePath('/organizations'), label: t('nav.organizations') },
+  { to: localePath('/banks'), label: t('nav.banks') },
+  { to: localePath('/articles'), label: t('nav.articles') },
 ])
 </script>
 

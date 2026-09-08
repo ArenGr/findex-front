@@ -7,7 +7,7 @@ const nav = computed(() => [
   { to: localePath('/rates'), label: t('nav.rates') },
   { to: localePath('/organizations'), label: t('nav.organizations') },
   { to: localePath('/banks'), label: t('nav.banks') },
-  { to: localePath('/travel'), label: t('nav.travel') },
+  // Travel is migrated in a later step; the link returns with the page.
   { to: localePath('/articles'), label: t('nav.articles') },
 ])
 

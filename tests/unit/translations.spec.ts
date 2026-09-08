@@ -77,6 +77,14 @@ describe('translations', () => {
       ...['bank', 'exchange'].map(market => `rates.markets.${market}`),
       ...['bank', 'exchange', 'insurance', 'tourism', 'other']
         .map(type => `organizations.types.${type}`),
+      ...['mortgages', 'personal-loans', 'banking', 'credit-cards',
+        'business-loans', 'investing', 'student-loans']
+        .flatMap(slug => [`banks.category.${slug}.title`, `banks.category.${slug}.intro`]),
+      ...['secondary_market', 'primary_market', 'young_family', 'nmc']
+        .map(category => `mortgages.category.${category}`),
+      ...['apr', 'nominal', 'none'].map(basis => `mortgages.basis.${basis}`),
+      ...['rate_only', 'rate_varies', 'floating', 'subsidy', 'promo', 'promo_expired', 'stale']
+        .flatMap(badge => [`mortgages.badge.${badge}`, `mortgages.badge_hint.${badge}`]),
       ...['sell', 'buy'].map(intent => `rates.intent_${intent}`),
       ...['asc', 'desc'].map(direction => `rates.sorted_${direction}`),
       'rates.summary_best_sell',

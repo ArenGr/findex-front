@@ -242,6 +242,98 @@ export interface RateHighlights {
   }
 }
 
+export type MortgageRateBasis = 'apr' | 'nominal' | 'none'
+
+/**
+ * Why a row looks the way it does. Rendered as chips so a reader can see what
+ * a figure rests on rather than trusting a bare number.
+ */
+export type MortgageBadge =
+  | 'rate_only'
+  | 'rate_varies'
+  | 'floating'
+  | 'subsidy'
+  | 'promo'
+  | 'promo_expired'
+  | 'stale'
+
+export interface RankedMortgage {
+  organization: { slug: string, name: string }
+  currency: string
+  category: string
+  rate_type: string
+  /** The rate this was ranked on. */
+  effective_rate: string | null
+  rate_basis: MortgageRateBasis
+  nominal_rate_min: string | null
+  nominal_rate_max: string | null
+  apr_min: string | null
+  apr_max: string | null
+  monthly_payment: string | null
+  total_cost: string | null
+  term_min_months: number | null
+  term_max_months: number | null
+  min_down_payment_percent: string | null
+  min_amount: string | null
+  max_amount: string | null
+  badges: MortgageBadge[]
+  source_url: string | null
+  source_tier: string | null
+  promo_ends_at: string | null
+  scraped_at: string | null
+}
+
+export interface MortgageScenario {
+  amount: number
+  term_months: number
+  down_payment_percent: number | null
+  currency: string
+  category: string
+}
+
+export interface MortgageBenchmark {
+  offers: number
+  organizations: number
+  average_rate: string | null
+  lowest_rate: string | null
+  as_of: string | null
+  /** What the average is an average of, so a client can label it honestly. */
+  basis: string
+}
+
+export interface MortgageComparison {
+  data: RankedMortgage[]
+  meta: {
+    scenario: MortgageScenario
+    loan_amount: number
+    ranked_count: number
+    incomplete_count: number
+    ineligible_count: number
+    benchmark: MortgageBenchmark
+    cohorts: Array<{ currency: string, category: string, offers: number }>
+  }
+}
+
+export interface MortgageMarket {
+  data: {
+    benchmark: MortgageBenchmark
+    overview: Array<{
+      currency: string
+      category: string
+      offers: number
+      organizations: number
+      average_rate: string
+      lowest_rate: string
+    }>
+  }
+  meta: { default_scenario: MortgageScenario }
+}
+
+export interface BankCategory {
+  slug: string
+  has_data: boolean
+}
+
 export interface ArticleWriter {
   slug: string
   name: string

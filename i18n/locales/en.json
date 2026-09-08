@@ -217,5 +217,104 @@
     "news_heading": "Latest from Findex",
     "news_subtitle": "Guides and analysis from our writers.",
     "view_all": "All articles"
+  },
+  "banks": {
+    "hub_title": "Bank products in Armenia — Findex",
+    "hub_heading": "Bank products",
+    "hub_subtitle": "Compare what Armenia's banks offer, product by product.",
+    "hub_meta": "Compare mortgages, loans, cards and accounts from banks in Armenia, with real published rates.",
+    "browse_directory": "Browse all banks",
+    "sample_label": "Example figures",
+    "sample_body": "We are still collecting published terms for this product. The figures shown on this page are examples of the comparison, not real offers - if you are a bank and would like your terms listed, get in touch.",
+    "sample_cta": "Get your product listed",
+    "category": {
+      "mortgages": {
+        "title": "Mortgages",
+        "intro": "Compare mortgage rates from every bank we collect, on the effective rate rather than the headline."
+      },
+      "personal-loans": {
+        "title": "Personal loans",
+        "intro": "Consumer loan rates and terms, side by side."
+      },
+      "banking": {
+        "title": "Everyday banking",
+        "intro": "Current accounts, transfers and everyday fees."
+      },
+      "credit-cards": {
+        "title": "Credit cards",
+        "intro": "Card rates, fees and cashback compared."
+      },
+      "business-loans": {
+        "title": "Business loans",
+        "intro": "Financing terms for small and medium businesses."
+      },
+      "investing": {
+        "title": "Investing",
+        "intro": "Deposit and investment products."
+      },
+      "student-loans": {
+        "title": "Student loans",
+        "intro": "Education financing and its terms."
+      }
+    }
+  },
+  "mortgages": {
+    "heading": "Compare mortgage rates in Armenia",
+    "subheading": "Ranked on the effective rate - the one that includes fees and mandatory insurance - not the headline figure banks advertise.",
+    "meta_title": "Mortgage rates in Armenia — compare {count} banks — Findex",
+    "meta_description": "Compare mortgage rates from {count} banks in Armenia, from {rate}%. Ranked on the effective rate including fees, with the monthly payment for your own scenario.",
+    "market_heading": "The market today",
+    "market_lowest": "Lowest rate",
+    "market_average": "Market average",
+    "market_lenders": "Lenders compared",
+    "market_basis": "Averages of the offers Findex has collected, not an official index.",
+    "scenario_heading": "Your scenario",
+    "property_price": "Property price",
+    "down_payment": "Down payment",
+    "term": "Term",
+    "years": "{count} years",
+    "loan_amount": "You would borrow",
+    "category_label": "Product",
+    "category": {
+      "secondary_market": "Resale property",
+      "primary_market": "New build",
+      "young_family": "Young family",
+      "nmc": "State-subsidised"
+    },
+    "rate_column": "Rate",
+    "monthly_column": "Monthly",
+    "total_column": "Total repaid",
+    "down_column": "Min. down",
+    "offers_column": "Offers",
+    "best_badge": "Best",
+    "table_caption": "Mortgage offers ranked by effective rate",
+    "overview_heading": "Every product we collect",
+    "empty": "No offer matches this scenario. Try a longer term or a larger deposit.",
+    "ineligible_note": "{count} more offers exist but do not accept this scenario. ",
+    "incomplete_note": "{count} offers have no rate published yet.",
+    "disclaimer": "Rates are collected from each bank's published terms and shown for comparison. The rate you are offered depends on your circumstances and is confirmed by the bank, not by Findex.",
+    "basis": {
+      "apr": "effective rate",
+      "nominal": "headline rate",
+      "none": "no rate"
+    },
+    "badge": {
+      "rate_only": "Headline only",
+      "rate_varies": "From",
+      "floating": "Floating",
+      "subsidy": "Subsidised",
+      "promo": "Promotion",
+      "promo_expired": "Expired",
+      "stale": "Not recent"
+    },
+    "badge_hint": {
+      "rate_only": "Ranked on the advertised rate - this bank has not published its effective rate, which would include fees and insurance.",
+      "rate_varies": "The rate shown is the lowest of a range; yours depends on your circumstances.",
+      "floating": "The rate can change during the term.",
+      "subsidy": "Only available to borrowers who qualify for the scheme.",
+      "promo": "A time-limited rate.",
+      "promo_expired": "This promotion has ended.",
+      "stale": "We have not seen this figure refreshed recently."
+    }
   }
 }
