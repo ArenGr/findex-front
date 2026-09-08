@@ -8,7 +8,13 @@
     "faq": "FAQ",
     "terms": "Terms",
     "privacy": "Privacy",
-    "articles": "Articles"
+    "articles": "Articles",
+    "help": "Help",
+    "contact": "Contact",
+    "news": "What's new",
+    "team": "Team",
+    "careers": "Careers",
+    "cookies": "Cookies"
   },
   "rates": {
     "all_heading": "Exchange Rates",
@@ -104,7 +110,20 @@
     "heading": "Best exchange rates",
     "subheading": "The organizations with the most affordable rate for each currency, updated daily.",
     "highlight_caption": "Best {code} rates by organization",
-    "view_all": "View all rates"
+    "view_all": "View all rates",
+    "history": {
+      "crumb": "History",
+      "heading": "{code} exchange rate history in Armenia",
+      "subheading": "How the best {code} rates in Armenia have moved. {count} days of data so far.",
+      "meta": "Daily best buy and sell rates for {code} in Armenia, from every bank and exchange office Findex tracks.",
+      "range": "Last {days} days",
+      "range_label": "Time range",
+      "highest": "Highest buy seen",
+      "lowest": "Lowest sell seen",
+      "more_soon": "Longer ranges appear as we collect more days.",
+      "not_enough": "Not enough history yet to draw a line. A chart needs more than one day.",
+      "chart_label": "{code} daily buy and sell rates over {count} days"
+    }
   },
   "errors": {
     "not_found": "We could not find that page.",
@@ -426,5 +445,328 @@
     "status_closed_body": "It is no longer taking offers. You can always send a new one.",
     "offers_pending": "No offers yet. We will email you as soon as one arrives.",
     "new_request": "Plan another trip"
+  },
+  "about": {
+    "hero": {
+      "title": "About Findex",
+      "subtitle": "Findex is Armenia's independent platform for comparing bank cards, currency exchange rates, mortgages, insurance and travel packages — built to save you the hours it takes to check every provider's website yourself.",
+      "pillars": {
+        "cards": "Bank Cards",
+        "rates": "Exchange Rates",
+        "mortgages": "Mortgages",
+        "insurance": "Insurance",
+        "travel": "Travel"
+      }
+    },
+    "mission": {
+      "title": "Why We Built Findex",
+      "body": "Every bank in Armenia publishes its rates, fees and terms differently — a table here, a PDF there, sometimes only at a branch. Findex pulls it all into one place and keeps it current automatically, so comparing your options takes minutes instead of an afternoon of tab-switching."
+    },
+    "values": {
+      "title": "What We Stand For",
+      "transparency": {
+        "title": "Transparency",
+        "body": "We show exactly what each bank publishes — the real rates and terms, sourced directly from the bank's own page, with nothing left out."
+      },
+      "real_time": {
+        "title": "Always Current",
+        "body": "Rates are checked automatically, so what you see on Findex reflects what banks are offering today — not last month."
+      },
+      "unbiased": {
+        "title": "Unbiased Ranking",
+        "body": "Every bank appears on equal terms. Rankings are based on the numbers, not on advertising deals."
+      }
+    },
+    "stats": {
+      "banks_label": "Banks compared",
+      "currencies_label": "Currencies tracked",
+      "realtime_value": "Real-time",
+      "realtime_label": "Rates updated automatically"
+    },
+    "how_it_works": {
+      "title": "How Findex Works",
+      "steps": {
+        "1": {
+          "title": "Compare",
+          "body": "Browse live rates and offers from every bank we track, side by side."
+        },
+        "2": {
+          "title": "Choose",
+          "body": "See the real numbers ranked so the best option is obvious — no guesswork."
+        },
+        "3": {
+          "title": "Go Direct",
+          "body": "Head straight to the provider to apply or book. Findex doesn't add a markup or a middleman fee."
+        }
+      }
+    },
+    "cta": {
+      "title": "Ready to find the right offer?",
+      "subtitle": "Create a free account to save comparisons, leave reviews, and get notified when rates change.",
+      "button": "Sign Up Free",
+      "subtitle_authenticated": "Browse the latest rates and manage the alerts you've already set up.",
+      "button_authenticated": "View My Alerts"
+    }
+  },
+  "faq": {
+    "title": "FAQ",
+    "heading": "Frequently Asked Questions",
+    "intro": "Quick answers to what people ask us most.",
+    "questions": [
+      {
+        "question": "Is Findex a bank, lender or insurer?",
+        "answer": "No. Findex is an independent comparison service - we don't hold your money, issue cards, or underwrite policies. We show you what banks, lenders and travel agencies publish, so you can compare and choose."
+      },
+      {
+        "question": "How often are rates updated?",
+        "answer": "Currency, mortgage and card rates are checked automatically throughout the day, so what you see reflects what banks are currently publishing - not last week's numbers."
+      },
+      {
+        "question": "Do I need an account to leave a review?",
+        "answer": "No. You can leave a review as a guest with just a display name, or sign in to have your review linked to your account. Either way, it goes through the same moderation rules."
+      },
+      {
+        "question": "Do I need an account to request travel quotes?",
+        "answer": "No - just an email address. If you do sign in first, your requests are saved to a \"My Trips\" page so you don't have to keep track of the results link yourself."
+      },
+      {
+        "question": "What happens to my trip details when I request travel quotes?",
+        "answer": "We forward them only to the partner travel agencies that serve the destination you chose, so they can prepare a quote. Any resulting conversation, booking or payment happens directly between you and that agency - Findex isn't a party to it."
+      },
+      {
+        "question": "I lost the email with my travel quote results link - what do I do?",
+        "answer": "Use the \"Lost Your Results Link?\" form linked from the travel quote request page. Enter the email you used, and we'll re-send the link to any of your still-open requests."
+      },
+      {
+        "question": "How do I list my bank, insurer or travel agency on Findex?",
+        "answer": "Register as an organization from the sign-up page. New organizations are reviewed before their public page goes live."
+      },
+      {
+        "question": "Is my personal data sold to third parties?",
+        "answer": "No. We don't sell personal data. See our Privacy Policy for exactly what we collect, how we use it, and the one case where we share trip details with travel agencies you've asked us to contact."
+      }
+    ]
+  },
+  "legal": {
+    "last_updated": "Last updated {date}",
+    "contact_prompt": "Questions about this page? Reach us at {email}.",
+    "terms": {
+      "title": "Terms of Use",
+      "sections": [
+        {
+          "title": "What Findex is",
+          "body": "Findex is an independent comparison service for bank cards, currency rates, loans, insurance and travel packages in Armenia. We are not a bank, lender, insurer or travel agency, and using Findex does not create a financial relationship between you and Findex."
+        },
+        {
+          "title": "Accuracy of information",
+          "body": "Rates, fees and offers shown on Findex are collected from banks and other institutions and may change without notice. Always confirm the final terms on the institution's own website or branch before making a decision."
+        },
+        {
+          "title": "Travel quote requests",
+          "body": "When you request travel quotes, Findex forwards your trip details to independent partner travel agencies, who reply with their own offers. Findex is not a party to any resulting communication, booking or payment - that happens directly between you and the agency. We don't vet, guarantee, or take responsibility for an agency's pricing, availability or service; always verify an agency's legitimacy before paying a deposit or booking."
+        },
+        {
+          "title": "Accounts and reviews",
+          "body": "When you create an account or submit a review, you agree that the information you provide is accurate and that the review reflects your own genuine experience. Reviews submitted without an account are still subject to these terms."
+        },
+        {
+          "title": "What you won't do",
+          "body": "You won't post fake or misleading reviews, impersonate another person or organization, scrape or republish our data at scale, or attempt to disrupt the service."
+        },
+        {
+          "title": "Limitation of liability",
+          "body": "Findex is provided on an as-is basis. We work to keep information current, but we aren't liable for decisions made based on outdated or inaccurate third-party data."
+        },
+        {
+          "title": "Changes to these terms",
+          "body": "We may update these terms as the service evolves. Material changes will be reflected by the date at the top of this page."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "sections": [
+        {
+          "title": "What we collect",
+          "body": "Account details (name and email) if you register; the rating, comment and optional branch you attach to a review, plus a display name if you leave a review without an account; trip details (destination, dates, travelers, hotel and your contact details) if you submit a travel quote request; and basic usage data such as your language preference and rate-alert subscriptions."
+        },
+        {
+          "title": "How we use it",
+          "body": "To show your reviews on the relevant organization's page, to send the rate alerts you set up, to send your travel quote request to matching partner agencies and deliver their replies back to you, to keep the comparison tables accurate, and to prevent abuse such as duplicate or automated review submissions."
+        },
+        {
+          "title": "Travel quote requests",
+          "body": "When you request travel quotes, we share the trip details and contact information you provide with the partner travel agencies that serve your chosen destination, so they can prepare a quote for you. We don't share this with any other partner or destination you didn't select."
+        },
+        {
+          "title": "What we don't do",
+          "body": "We don't sell your personal data to third parties, and beyond the travel quote sharing described above, we don't share your email address with the banks or organizations you review."
+        },
+        {
+          "title": "Cookies",
+          "body": "Findex uses cookies to keep you signed in and remember your language preference. See our Cookie Policy for details."
+        },
+        {
+          "title": "Your rights",
+          "body": "You can ask us to show you, correct, or delete the personal data we hold about you at any time by contacting us below."
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie Policy",
+      "sections": [
+        {
+          "title": "What cookies do here",
+          "body": "A cookie is a small file stored in your browser. Findex uses them to keep you signed in between visits and to remember choices like your preferred language."
+        },
+        {
+          "title": "Essential cookies",
+          "body": "These keep your session signed in and carry your compare-list between pages. The site won't function correctly without them, so they can't be turned off individually."
+        },
+        {
+          "title": "Managing cookies",
+          "body": "Most browsers let you block or delete cookies in their settings. Blocking essential cookies will sign you out and reset your comparison list."
+        }
+      ]
+    }
+  },
+  "contact": {
+    "title": "Contact Us",
+    "heading": "Contact Us",
+    "intro": "We read every message. Pick the right address below and we'll get back to you.",
+    "channels": [
+      {
+        "title": "General Support",
+        "body": "Questions about rates, reviews, alerts or travel quotes.",
+        "email": "support{'@'}findex.am"
+      },
+      {
+        "title": "Legal & Privacy",
+        "body": "Questions about our Terms of Use, Privacy Policy or your data.",
+        "email": "legal{'@'}findex.am"
+      },
+      {
+        "title": "Careers",
+        "body": "Interested in working with us? See our Careers page first.",
+        "email": "careers{'@'}findex.am"
+      }
+    ],
+    "business_heading": "Banks & Travel Agencies",
+    "business_body": "Want to list your organization on Findex? Register directly - no email needed.",
+    "business_link": "Register your organization"
+  },
+  "team": {
+    "title": "Our Team",
+    "heading": "The Team Behind Findex",
+    "intro": "Findex is built and run by a small, independent team based in Armenia - engineers, data analysts and researchers who spend their days checking bank and agency pages so you don't have to.",
+    "body": "We stay deliberately small. Every rate, review and feature on Findex ships because it makes comparing your options easier - not because a roadmap demanded it. We don't take payment from banks or agencies to rank higher, and we're not owned by any bank we compare.",
+    "join_prompt": "Interested in working with us?",
+    "join_link": "See open roles"
+  },
+  "careers": {
+    "title": "Careers",
+    "heading": "Careers at Findex",
+    "intro": "We're a small team building independent comparison tools for Armenia's financial and travel markets - transparent by default, and useful before anything else.",
+    "open_roles_heading": "Open Positions",
+    "open_roles_body": "We don't have any open positions right now. Findex stays small on purpose, and we only hire when we genuinely need to grow the team.",
+    "stay_in_touch_heading": "Stay in Touch",
+    "stay_in_touch_body": "If you'd like to work on independent financial comparison tools, send us a note at {email} with a bit about yourself. We keep strong applications on file for when a role opens up."
+  },
+  "help": {
+    "title": "Help Center",
+    "heading": "Help Center",
+    "intro": "Find your way around Findex, or jump straight to what you're looking for.",
+    "topics": [
+      {
+        "title": "Comparing Rates & Cards",
+        "body": "Browse live currency, mortgage and bank card offers side by side, ranked so the best option is obvious.",
+        "link_label": "Browse rates",
+        "route": "rates.index"
+      },
+      {
+        "title": "Reviews & Ratings",
+        "body": "Read what real customers say about a bank or organization, and leave your own review - with or without an account.",
+        "link_label": "Browse organizations",
+        "route": "organizations.index"
+      },
+      {
+        "title": "Rate Alerts",
+        "body": "Get notified the moment a bank crosses the buy or sell rate you're watching, by email or Telegram.",
+        "link_label": "Set up an alert",
+        "route": "alerts.index"
+      },
+      {
+        "title": "Travel Quote Requests",
+        "body": "Tell us your trip once, and we'll ask our partner travel agencies for a quote - no account required.",
+        "link_label": "Request travel quotes",
+        "route": "tourism.request"
+      },
+      {
+        "title": "For Banks & Travel Agencies",
+        "body": "List your organization on Findex, respond to reviews, and receive travel quote requests for the destinations you serve.",
+        "link_label": "Register your organization",
+        "route": "org.register"
+      }
+    ],
+    "still_need_help_heading": "Still need help?",
+    "still_need_help_body": "Check our FAQ for quick answers, or reach out directly - we read every message.",
+    "faq_link": "Visit the FAQ",
+    "contact_link": "Contact us"
+  },
+  "company_news": {
+    "title": "What's New",
+    "heading": "What's New at Findex",
+    "intro": "A running list of what's live on Findex today - newest first.",
+    "status": {
+      "newest": "Newest",
+      "live": "Live",
+      "soon": "Coming soon"
+    },
+    "updates": [
+      {
+        "status": "newest",
+        "title": "Travel Quote Requests",
+        "body": "Tell us your trip once and we forward it to our partner travel agencies, who reply with their own quotes - compare them all in one place, no account required."
+      },
+      {
+        "status": "live",
+        "title": "Rate Alerts",
+        "body": "Set a target buy or sell rate for any currency and get notified by email or Telegram the moment a bank crosses it."
+      },
+      {
+        "status": "live",
+        "title": "Reviews, With or Without an Account",
+        "body": "Real customer reviews on every bank and organization we track - leave one as a guest or a signed-in user."
+      },
+      {
+        "status": "live",
+        "title": "Live Currency & Mortgage Rates",
+        "body": "Rates are checked automatically across the banks we track, so what you see reflects today's numbers, not last week's."
+      },
+      {
+        "status": "soon",
+        "title": "Insurance Comparisons",
+        "body": "We're building the same clear, side-by-side comparison for auto, life and medical insurance."
+      }
+    ]
+  },
+  "page_meta": {
+    "about_title": "About Us — Findex",
+    "about_description": "Learn about Findex's mission to make comparing banks, rates, insurance and travel packages in Armenia simple and transparent.",
+    "team_title": "Our Team — Findex",
+    "team_description": "Meet the small, independent team building Findex, Armenia's comparison platform for banks, insurance and travel.",
+    "careers_title": "Careers — Findex",
+    "careers_description": "Current openings at Findex, and how to get in touch if you'd like to work with us in the future.",
+    "news_title": "What's New — Findex",
+    "news_description": "See what's currently live on Findex, from travel quote requests to rate alerts.",
+    "help_title": "Help Center — Findex",
+    "help_description": "Find your way around Findex - rates, reviews, alerts, travel quotes and more.",
+    "faq_title": "FAQ — Findex",
+    "faq_description": "Answers to the questions we hear most about Findex.",
+    "contact_title": "Contact Us — Findex",
+    "contact_description": "Get in touch with the Findex team for support, legal questions, or partnership inquiries.",
+    "terms_title": "Terms of Use — Findex",
+    "privacy_title": "Privacy Policy — Findex",
+    "cookies_title": "Cookie Policy — Findex"
   }
 }

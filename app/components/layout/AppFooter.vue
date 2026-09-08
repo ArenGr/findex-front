@@ -4,10 +4,12 @@ const localePath = useLocalePath()
 const year = new Date().getFullYear()
 
 const links = computed(() => [
-  { to: localePath('/rates'), label: t('nav.rates') },
-  { to: localePath('/organizations'), label: t('nav.organizations') },
-  { to: localePath('/banks'), label: t('nav.banks') },
-  { to: localePath('/articles'), label: t('nav.articles') },
+  { to: localePath('/about'), label: t('nav.about') },
+  { to: localePath('/faq'), label: t('nav.faq') },
+  { to: localePath('/help'), label: t('nav.help') },
+  { to: localePath('/contact'), label: t('nav.contact') },
+  { to: localePath('/terms'), label: t('nav.terms') },
+  { to: localePath('/privacy'), label: t('nav.privacy') },
 ])
 </script>
 
