@@ -1,33 +1,56 @@
 <script setup lang="ts">
-import type { Currency } from '~/types/api'
+import type { RateHighlights } from '~/types/api'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
 
-const { data } = await useApiData<{ data: Currency[] }>('currencies', '/currencies')
+const { data: highlights } = await useApiData<RateHighlights>(
+  'rate-highlights',
+  '/rates/highlights',
+)
 
 useFindexSeo({
-  title: 'Findex',
-  description: t('rates.landing.meta', { code: 'USD', buy: '', sell: '' }),
+  title: t('home.title'),
+  description: t('home.description'),
   path: '/',
+})
+
+/**
+ * Findex itself, so a search result can show the site rather than just a page
+ * from it. The old application had no Organization markup anywhere.
+ */
+const config = useRuntimeConfig()
+useJsonLd({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Findex',
+  url: config.public.siteUrl,
+  description: t('home.description'),
 })
 </script>
 
 <template>
-  <AppContainer class="py-12">
-    <h1 class="text-4xl font-bold">Findex</h1>
-    <p class="mt-3 text-lg text-muted">{{ t('rates.all_heading') }}</p>
+  <div>
+    <section class="border-b border-border-subtle bg-surface-alt py-16">
+      <AppContainer>
+        <h1 class="max-w-[20ch] font-heading text-3xl font-bold lg:text-4xl">
+          {{ t('home.heading') }}
+        </h1>
+        <p class="mt-4 max-w-[60ch] text-lg text-muted">{{ t('home.subheading') }}</p>
 
-    <ul class="mt-8 flex flex-wrap gap-3">
-      <li v-for="currency in data?.data ?? []" :key="currency.code">
-        <NuxtLink
-          :to="localePath(`/rates/${currency.code.toLowerCase()}`)"
-          class="inline-flex items-center gap-2 rounded-card border border-border-subtle bg-surface px-4 py-2 transition-colors hover:border-primary hover:text-primary"
-        >
-          <span class="font-semibold">{{ currency.code }}</span>
-          <span class="text-sm text-muted">{{ currency.name }}</span>
-        </NuxtLink>
-      </li>
-    </ul>
-  </AppContainer>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <AppButton :as="'a'" :href="localePath('/rates')">{{ t('home.cta_rates') }}</AppButton>
+          <AppButton variant="secondary" :as="'a'" :href="localePath('/organizations')">
+            {{ t('home.cta_organizations') }}
+          </AppButton>
+        </div>
+      </AppContainer>
+    </section>
+
+    <RatesHighlight
+      v-if="highlights"
+      :highlights="highlights.data"
+      :intent="highlights.meta.intent"
+    />
+  </div>
 </template>

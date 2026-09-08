@@ -99,11 +99,23 @@
     "currency_label": "Currency",
     "type_label": "Transaction type",
     "search_label": "Search organizations",
-    "search_placeholder": "Search by name"
+    "search_placeholder": "Search by name",
+    "heading": "Best exchange rates",
+    "subheading": "The organizations with the most affordable rate for each currency, updated daily.",
+    "highlight_caption": "Best {code} rates by organization",
+    "view_all": "View all rates"
   },
   "errors": {
     "not_found": "We could not find that page.",
     "server": "Something went wrong on our side. Please try again.",
     "network": "We could not reach Findex. Check your connection and try again."
+  },
+  "home": {
+    "title": "Findex — compare exchange rates, banks and insurance in Armenia",
+    "description": "Compare currency exchange rates across every bank and exchange office in Armenia, updated daily. Plus mortgages, insurance and travel quotes.",
+    "heading": "Find the best rate before you exchange",
+    "subheading": "Today's rates from every bank and exchange office in Armenia, in one place.",
+    "cta_rates": "See all rates",
+    "cta_organizations": "Browse organizations"
   }
 }

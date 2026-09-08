@@ -151,6 +151,25 @@ export interface RateBoard {
   pagination: Pagination
 }
 
+/**
+ * The best few rates for one currency - a teaser, with the full board a link
+ * away. Rates are keyed by rate type, and only types with rows appear.
+ */
+export interface CurrencyHighlight {
+  currency: Currency
+  rate_types: RateType[]
+  rates: Partial<Record<RateType, BoardRate[]>>
+}
+
+export interface RateHighlights {
+  data: CurrencyHighlight[]
+  meta: {
+    intent: RateIntent
+    currencies: number
+    limit: number
+  }
+}
+
 /** What the board can be narrowed by, built from what actually exists. */
 export interface RateFilterOptions {
   currencies: Currency[]
