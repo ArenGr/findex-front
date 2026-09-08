@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TravelRequest } from '~/types/api'
+import type { TravelOfferList, TravelProgress, TravelRequest } from '~/types/api'
 
 /**
  * A traveller's own request.
@@ -15,7 +15,10 @@ const localePath = useLocalePath()
 const id = computed(() => String(route.params.id))
 const token = computed(() => (route.query.token ? String(route.query.token) : undefined))
 
-const { data, error } = await useApiData<{ data: TravelRequest, meta: { offers_available: boolean } }>(
+const { data, error } = await useApiData<{
+  data: TravelRequest
+  meta: { offers_available: boolean, progress: TravelProgress }
+}>(
   `travel-request-${id.value}`,
   `/travel/requests/${id.value}`,
   () => ({ token: token.value }),
@@ -30,6 +33,28 @@ if (error.value) {
 }
 
 const trip = computed(() => data.value!.data)
+const progress = computed(() => data.value!.meta.progress)
+
+const { data: offers, refresh: refreshOffers } = await useApiData<TravelOfferList>(
+  `travel-offers-${id.value}`,
+  `/travel/requests/${id.value}/offers`,
+  () => ({ token: token.value }),
+)
+
+const api = useApi()
+const choosing = ref(false)
+
+async function choose(offerId: number) {
+  choosing.value = true
+
+  try {
+    await api.post(`/travel/requests/${id.value}/offers/${offerId}/select`, {})
+    await refreshOffers()
+  }
+  finally {
+    choosing.value = false
+  }
+}
 
 const dateOf = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString(locale.value, { day: 'numeric', month: 'long', year: 'numeric' }) : '—'
@@ -89,11 +114,40 @@ useFindexSeo({
         </dl>
       </AppCard>
 
-      <!-- Offers are the next step of the migration. The page asks the API
-           rather than assuming, so it starts working when they land. -->
-      <AppCard v-if="!data!.meta.offers_available" class="mt-6 text-center">
-        <p class="text-base text-muted">{{ t('travel.offers_pending') }}</p>
+      <!-- What the market did. "Two agencies answered and one declined" is a
+           different message from "nothing yet", and only one of them is worth
+           waiting on. -->
+      <AppCard class="mt-6">
+        <h2 class="text-base font-semibold">{{ t('travel.progress_heading') }}</h2>
+        <dl class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div v-for="key in (['contacted', 'viewed', 'answered', 'declined'] as const)" :key="key">
+            <dt class="text-xs text-muted">{{ t(`travel.progress_${key}`) }}</dt>
+            <dd class="tabular text-xl font-semibold text-ink">{{ progress[key] }}</dd>
+          </div>
+        </dl>
       </AppCard>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold">
+          {{ t('travel.offers_heading', { count: offers?.meta.count ?? 0 }) }}
+        </h2>
+
+        <div v-if="(offers?.data.length ?? 0) > 0" class="mt-4 grid gap-4 sm:grid-cols-2">
+          <OfferCard
+            v-for="offer in offers!.data"
+            :key="offer.id"
+            :offer="offer"
+            :can-select="trip.is_open && !choosing"
+            @select="choose"
+          />
+        </div>
+
+        <AppCard v-else class="mt-4 text-center">
+          <p class="text-base text-muted">
+            {{ progress.contacted > 0 ? t('travel.offers_pending') : t('travel.offers_none_sent') }}
+          </p>
+        </AppCard>
+      </section>
 
       <p class="mt-8 text-center text-sm">
         <NuxtLink :to="localePath('/tourism')" class="text-accent-blue hover:underline">

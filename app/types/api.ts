@@ -304,6 +304,74 @@ export interface TravelRequest {
   requester_name: string | null
 }
 
+export interface TravelOffer {
+  id: number
+  price_amount: string
+  price_currency: string
+  offered_hotel_name: string | null
+  hotel_stars: number | null
+  flight_included: boolean | null
+  flight_type: string | null
+  flight_details: string | null
+  meal_plan: string | null
+  transfer_included: boolean | null
+  insurance_included: boolean | null
+  inclusions: string | null
+  promo_code: string | null
+  promo_note: string | null
+  is_selected: boolean
+  selected_at: string | null
+  organization: { slug: string, name: string }
+  response_id: number
+  reply_text: string | null
+  valid_until: string | null
+  /** An offer past its own deadline. Shown, but never ranked above a live one. */
+  has_expired: boolean
+  contact: Partial<Record<'phone' | 'whatsapp' | 'telegram' | 'instagram', string>>
+}
+
+export interface TravelOfferList {
+  data: TravelOffer[]
+  meta: {
+    count: number
+    agencies: number
+    currencies: string[]
+    is_open: boolean
+    selected_id: number | null
+  }
+}
+
+/** What the market did, not just what came back. */
+export interface TravelProgress {
+  contacted: number
+  viewed: number
+  answered: number
+  declined: number
+}
+
+/** One agency's own view, reached with their token. */
+export interface PartnerResponseView {
+  data: {
+    organization: { slug: string, name: string }
+    status: 'pending' | 'responded' | 'declined'
+    trip: Omit<TravelRequest, 'requester_name'>
+    offer: {
+      id: number
+      status: string
+      reply_text: string | null
+      valid_until: string | null
+      contact: Record<string, string>
+      suggestions: TravelOffer[]
+    }
+  }
+  meta: {
+    is_open: boolean
+    closes_at: string | null
+    max_suggestions: number
+    currencies: string[]
+  }
+}
+
 export type MortgageRateBasis = 'apr' | 'nominal' | 'none'
 
 /**
