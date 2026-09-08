@@ -242,6 +242,68 @@ export interface RateHighlights {
   }
 }
 
+export interface TravelCountry {
+  code: string
+  name: string
+  flag: string
+  /** Whether an agency is currently taking requests for it. */
+  is_served: boolean
+}
+
+export interface TravelOptions {
+  data: {
+    countries: TravelCountry[]
+    featured_destinations: string[]
+    served_destinations: string[]
+    flight_preferences: string[]
+    hotel_preferences: string[]
+    meal_preferences: string[]
+    priorities: string[]
+    date_flexibility: string[]
+    budget_bands: Array<{ key: string, min_amd: number | null, max_amd: number | null }>
+    budget_currencies: string[]
+  }
+  meta: {
+    max_destinations: number
+    max_priorities: number
+    max_children: number
+    max_child_age: number
+    max_adults: number
+    open_for_days: number
+  }
+}
+
+export interface TravelRequest {
+  id: number
+  status: 'submitted' | 'closed'
+  is_open: boolean
+  expires_at: string | null
+  departure_location: string | null
+  destinations: string[]
+  open_to_suggestions: boolean
+  hotel_name: string | null
+  check_in: string | null
+  check_out: string | null
+  nights: number
+  date_flexibility: string | null
+  adults: number
+  children: number
+  child_ages: number[]
+  party_size: number
+  preferences: {
+    flight: string
+    hotel: string
+    meals: string
+    priorities: string[]
+    insurance: boolean
+  }
+  budget: { min_amd: string | null, max_amd: string | null, currency: string }
+  notes: string | null
+  locale: string
+  created_at: string | null
+  requester_name: string | null
+}
+
 export type MortgageRateBasis = 'apr' | 'nominal' | 'none'
 
 /**

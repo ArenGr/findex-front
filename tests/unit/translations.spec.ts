@@ -83,6 +83,17 @@ describe('translations', () => {
       ...['secondary_market', 'primary_market', 'young_family', 'nmc']
         .map(category => `mortgages.category.${category}`),
       ...['apr', 'nominal', 'none'].map(basis => `mortgages.basis.${basis}`),
+      ...['included', 'not_needed', 'flexible'].map(o => `travel.flight.${o}`),
+      ...['any', 'breakfast', 'half_board', 'full_board', 'all_inclusive']
+        .map(o => `travel.meal.${o}`),
+      ...['plus_3', 'plus_7', 'month'].map(o => `travel.flexibility.${o}`),
+      ...['lowest_price', 'best_value', 'better_hotel', 'direct_flight', 'good_location', 'all_inclusive']
+        .map(o => `travel.priority.${o}`),
+      ...['under_300k', '300k_600k', '600k_1m', '1m_2m', 'over_2m']
+        .map(o => `travel.budget_band.${o}`),
+      ...[1, 2, 3].flatMap(n => [`travel.step_title_${n}`, `travel.how_${n}_title`, `travel.how_${n}_body`]),
+      ...['free', 'once', 'compare'].map(o => `travel.hero_point_${o}`),
+      'travel.hotel.any', 'travel.hotel.stars',
       ...['rate_only', 'rate_varies', 'floating', 'subsidy', 'promo', 'promo_expired', 'stale']
         .flatMap(badge => [`mortgages.badge.${badge}`, `mortgages.badge_hint.${badge}`]),
       ...['sell', 'buy'].map(intent => `rates.intent_${intent}`),

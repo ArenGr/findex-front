@@ -1,5 +1,4 @@
 <script setup lang="ts">
-/** The site's one content width. Every page sits inside this. */
 withDefaults(defineProps<{ as?: string }>(), { as: 'div' })
 </script>
 
