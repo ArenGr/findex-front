@@ -39,10 +39,82 @@ export interface OrganizationRef {
 
 export interface Organization extends OrganizationRef {
   website: string | null
-  logoUrl: string | null
-  countryCode: string
+  logo_url: string | null
+  country_code: string
   /** Every translation; the client picks. See Organization::descriptions(). */
   descriptions: Record<Locale, string | null>
+  /** Whether this type publishes currency rates at all. */
+  has_rates: boolean
+  /**
+   * Present as a pair, or not at all when the query did not ask for the
+   * aggregates. `rating` is null for an organization nobody has reviewed.
+   *
+   * A number rather than a fixed-scale string, unlike the rates - it is a
+   * statistic, not an exact decimal. See OrganizationResource.
+   */
+  rating?: number | null
+  reviews_count?: number
+}
+
+export interface Review {
+  id: number
+  /** A display name and nothing else - never whether they have an account. */
+  author: string
+  rating: number
+  comment: string
+  branch: string | null
+  created_at: string | null
+  reply: { body: string, created_at: string | null } | null
+}
+
+/** A branch as an organization's own page shows it, with the full week. */
+export interface OrganizationBranch extends Branch {
+  /** The one row id this API publishes - see BranchResource for why. */
+  id: number
+  organization: string
+  hours_weekly: Array<{
+    from: string
+    to: string
+    hours: [string, string] | null
+  }>
+}
+
+/** One of an organization's rates, with the market context to judge it by. */
+export interface OrganizationRate {
+  currency: Currency
+  buy_rate: string
+  sell_rate: string
+  spread: string
+  /** Whether this is the best in the country for that side. */
+  is_best_buy: boolean
+  is_best_sell: boolean
+  scraped_at: string | null
+  changed_at: string | null
+}
+
+export interface OrganizationRateGroup {
+  rate_type: RateType
+  rates: OrganizationRate[]
+}
+
+export interface OrganizationProfile extends Organization {
+  branches: OrganizationBranch[]
+  reviews: Review[]
+  rates: {
+    groups: OrganizationRateGroup[]
+    currencies: number
+    updated_at: string | null
+  }
+}
+
+export interface OrganizationDirectory {
+  data: Organization[]
+  meta: {
+    type: OrganizationType | null
+    query: string | null
+    available_types: OrganizationType[]
+  }
+  pagination: Pagination
 }
 
 /**

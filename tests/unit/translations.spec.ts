@@ -75,6 +75,8 @@ describe('translations', () => {
       ...['cash', 'non_cash', 'card', 'transfer', 'cross', 'central_bank']
         .map(type => `rates.rate_type.${type}`),
       ...['bank', 'exchange'].map(market => `rates.markets.${market}`),
+      ...['bank', 'exchange', 'insurance', 'tourism', 'other']
+        .map(type => `organizations.types.${type}`),
       ...['sell', 'buy'].map(intent => `rates.intent_${intent}`),
       ...['asc', 'desc'].map(direction => `rates.sorted_${direction}`),
       'rates.summary_best_sell',
