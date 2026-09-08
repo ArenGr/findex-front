@@ -15,7 +15,8 @@
     "team": "Team",
     "careers": "Careers",
     "cookies": "Cookies",
-    "exchange": "Exchange"
+    "exchange": "Exchange",
+    "insurance": "Insurance"
   },
   "rates": {
     "all_heading": "Exchange Rates",
@@ -857,5 +858,38 @@
     "office_sent": "Sent. You can change it while the request is open.",
     "office_closed": "This request has closed.",
     "office_declined": "You passed on this one. Thank you for answering."
+  },
+  "insurance": {
+    "meta_title": "Compare compulsory motor insurance in Armenia — Findex",
+    "meta_description": "One plate, every insurer's price for compulsory motor third-party liability. Free, and we never store your ID or bank details.",
+    "heading": "Compare car insurance",
+    "subheading": "One plate number, priced by all {count} insurers. Compulsory cover is the same product whoever writes it, so the price is the comparison.",
+    "unavailable": "We cannot price insurance right now. Please try again later.",
+    "plate": "Plate number",
+    "term": "Cover for",
+    "months": "{count} months",
+    "owner_id": "Owner's ID or passport number",
+    "owner_id_note": "Insurers look the vehicle up against this. We never store it.",
+    "insurer_needs": "What the insurers require",
+    "insurer_needs_note": "One insurer's system will not return a price without these. We pass them straight through and store none of them.",
+    "phone": "Phone",
+    "contact_email": "Email for the insurer",
+    "bank_account": "Bank account number",
+    "bank_account_note": "Required by the insurer's system, not by us. Never stored.",
+    "consent": "Ask the insurers to price this vehicle using the details above.",
+    "submit": "Compare prices",
+    "pricing": "Asking the insurers…",
+    "privacy_note": "Your ID number and bank account are used for the price lookup and nothing else. Neither is written to our database.",
+    "results_title": "Your insurance quotes — Findex",
+    "results_meta": "Prices for your vehicle.",
+    "results_heading": "Prices for {plate}",
+    "results_sub": "Compulsory cover for {count} months.",
+    "cheapest": "Cheapest",
+    "chosen": "Chosen",
+    "choose": "I want this one",
+    "none_priced": "No insurer returned a price for this vehicle.",
+    "declined_note": "Did not price this vehicle: {names}.",
+    "results_note": "Prices come from the insurers' own systems. You buy the policy from the insurer, not from Findex.",
+    "new_request": "Price another vehicle"
   }
 }

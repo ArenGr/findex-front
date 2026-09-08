@@ -443,6 +443,36 @@ export interface ExchangeOfficeView {
   meta: { is_open: boolean, seconds_left: number }
 }
 
+export interface AutoInsuranceOptions {
+  data: {
+    contract_terms: number[]
+    insurers: Array<{ slug: string, name: string }>
+  }
+  meta: { pricing_available: boolean }
+}
+
+export interface AutoInsuranceQuote {
+  id: number
+  organization: { slug: string, name: string }
+  status: 'quoted' | 'declined'
+  premium_amount: string | null
+  premium_currency: string | null
+  policy_term_months: number | null
+  coverage_summary: string | null
+  is_interested: boolean
+}
+
+export interface AutoInsuranceResult {
+  id: number
+  vehicle_plate: string
+  contract_term_months: number
+  created_at: string | null
+  quotes: AutoInsuranceQuote[]
+  /** Insurers that would not price this - kept visible rather than dropped. */
+  declined: Array<{ organization: { slug: string, name: string } }>
+  cheapest: string | null
+}
+
 export type MortgageRateBasis = 'apr' | 'nominal' | 'none'
 
 /**
