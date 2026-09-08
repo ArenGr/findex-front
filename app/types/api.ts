@@ -25,7 +25,9 @@ export type OrganizationType =
 /** What the visitor is doing, which is what decides the ranking. */
 export type RateIntent = 'sell' | 'buy'
 
-export type RateSort = 'best' | 'buy' | 'sell' | 'spread' | 'updated' | 'name'
+export type RateSort = 'best' | 'buy' | 'sell' | 'spread' | 'updated' | 'name' | 'distance'
+
+export type SortDirection = 'asc' | 'desc'
 
 export type Locale = 'hy' | 'en' | 'ru'
 
@@ -68,15 +70,100 @@ export interface Currency {
 
 export interface MarketAverage {
   organizations: number
-  average_buy: number | null
-  average_sell: number | null
-  spread: number | null
+  average_buy: string | null
+  average_sell: string | null
+  spread: string | null
+}
+
+/**
+ * Three states, never two: true, false, and null for "no hours on file".
+ * A branch we know nothing about is not a closed one.
+ */
+export interface Branch {
+  name: string
+  address: string | null
+  city: string | null
+  latitude: number | null
+  longitude: number | null
+  is_open: boolean | null
+  hours_today: [string, string] | null
+  directions_url: string | null
+}
+
+/** A rate as the board shows it - the plain rate plus its market context. */
+export interface BoardRate extends Rate {
+  /** Rank in the whole market, not on the page. Equal rates share a rank. */
+  rank: number | null
+  /** When the rate last moved. Null means not seen to move since we started. */
+  changed_at: string | null
+  is_stale: boolean
+  distance_km: number | null
+  /** Only present when a single branch is identifiable. */
+  branch: Branch | null
+  /** The visitor's amount at this rate. Null unless they entered one. */
+  converted: string | null
+}
+
+/**
+ * What the board says about the market as a whole, computed over every
+ * matching rate rather than the page on screen.
+ *
+ * Counts are numbers; every rate-shaped figure is a fixed-scale string, for
+ * the same reason the rates themselves are.
+ */
+export interface MarketSummary {
+  rates: number
+  organizations: number
+  best: string | null
+  worst: string | null
+  spread: string | null
+  average: string | null
+  saving: string | null
+  all_stale: boolean
+}
+
+export interface RateBoardMeta {
+  currency: string
+  rate_type: RateType
+  intent: RateIntent
+  sort: RateSort
+  direction: SortDirection
+  amount: string | null
+  is_narrowed: boolean
+  market: MarketSummary
+  available_rate_types: RateType[]
+  /** Somewhere to go when this combination has no rows. */
+  suggested_rate_type: RateType | null
+  central_bank: Rate | null
+  updated_at: string | null
+}
+
+export interface Pagination {
+  page: number
+  per_page: number
+  total: number
+  last_page: number
+}
+
+export interface RateBoard {
+  data: BoardRate[]
+  meta: RateBoardMeta
+  pagination: Pagination
+}
+
+/** What the board can be narrowed by, built from what actually exists. */
+export interface RateFilterOptions {
+  currencies: Currency[]
+  rate_types: RateType[]
+  organization_types: OrganizationType[]
+  organizations: OrganizationRef[]
+  cities: string[]
 }
 
 export interface RateHistoryPoint {
   date: string
-  buy: number
-  sell: number
+  buy: string
+  sell: string
   organizations: number
 }
 

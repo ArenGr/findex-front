@@ -2,13 +2,6 @@
 
 /*
  * The Findex design system.
- *
- * Ported from the old application's Tailwind theme rather than reinvented -
- * the palette, the type scale and the green/red rate convention are all
- * established brand, and the rebuild is not a redesign. What changes here is
- * that the tokens are now the single source: no page hard-codes a hex value,
- * and a component that needs a colour takes it from this list or the list
- * grows on purpose.
  */
 @theme {
     --font-sans: "FreeSans", ui-sans-serif, system-ui, sans-serif;

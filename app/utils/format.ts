@@ -14,10 +14,40 @@ export function formatRate(value: string | null | undefined, places = 2): string
   return parsed.toFixed(places)
 }
 
-/** Formats a market average, which the API sends as a number already. */
-export function formatAverage(value: number | null | undefined, places = 2): string {
-  if (value === null || value === undefined) return '—'
-  return value.toFixed(places)
+/**
+ * Every rate-shaped figure the API sends is a fixed-scale string, market
+ * summaries included, so this is formatRate under another name. Kept as its
+ * own export because the call sites read better for it.
+ */
+export function formatAverage(value: string | null | undefined, places = 2): string {
+  return formatRate(value, places)
+}
+
+/**
+ * An AMD total, grouped for reading: "365,000". Amounts on this site run to
+ * hundreds of thousands, and an ungrouped run of digits is genuinely hard to
+ * read at a glance.
+ */
+export function formatAmount(value: string | number | null | undefined, locale = 'en'): string {
+  if (value === null || value === undefined || value === '') return '—'
+
+  const parsed = Number(value)
+  if (Number.isNaN(parsed)) return '—'
+
+  return new Intl.NumberFormat(locale, {
+    maximumFractionDigits: parsed % 1 === 0 ? 0 : 2,
+  }).format(parsed)
+}
+
+/** "1.2 km", or an empty string when the distance is unknown. */
+export function formatDistance(km: number | null | undefined, locale = 'en'): string {
+  if (km === null || km === undefined) return ''
+
+  if (km < 1) {
+    return `${Math.round(km * 1000)} m`
+  }
+
+  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(km)} km`
 }
 
 /**
