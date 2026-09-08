@@ -34,8 +34,9 @@ const localePath = useLocalePath()
       {{ organization.descriptions[locale as Locale] }}
     </p>
 
-    <div class="mt-4">
+    <div class="mt-4 flex items-center justify-between gap-3">
       <StarRating :rating="organization.rating ?? null" :count="organization.reviews_count" size="sm" />
+      <CompareToggle :organization="organization" />
     </div>
   </AppCard>
 </template>

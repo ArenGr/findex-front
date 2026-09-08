@@ -160,6 +160,46 @@
     "review_submit": "Post review",
     "review_sending": "Posting…",
     "review_thanks": "Thank you - your review is now on this page.",
-    "subheading_filtered": "Showing {count} organizations of this type, ranked by what customers say."
+    "subheading_filtered": "Showing {count} organizations of this type, ranked by what customers say.",
+    "compare_title": "Compare organizations",
+    "compare_meta": "Compare exchange rates side by side across the organizations on your shortlist.",
+    "compare_caption": "Cash exchange rates by organization",
+    "compare_bar_label": "Comparison shortlist",
+    "compare_add": "+ Compare",
+    "compare_remove_short": "✓ Comparing",
+    "compare_remove": "Remove {name} from the comparison",
+    "compare_clear": "Clear",
+    "compare_full": "You can compare three organizations at a time",
+    "compare_need_more": "Pick one more to compare",
+    "compare_need_two": "Pick at least two organizations to compare them side by side.",
+    "compare_now": "Compare ({count})",
+    "compare_missing": "We could not find: {slugs}. They may no longer be listed.",
+    "compare_note": "Cash rates only, so the columns are comparing the same thing. Rates change during the day - the one you are given at the counter is the one that counts."
+  },
+  "categories": {
+    "banks": {
+      "heading": "Banks in Armenia",
+      "subtitle": "Every bank Findex tracks, in one place. Compare their currency exchange rates, card offers and loan products, or read reviews from real customers before you choose where to bank.",
+      "stat_count": "Banks listed",
+      "cta": "Compare Banks Side by Side",
+      "meta_title": "Banks in Armenia — Compare Rates, Cards & Loans — Findex",
+      "meta_description": "Browse every bank Findex tracks in Armenia. Compare currency exchange rates, credit card offers and loan products, and read real customer reviews."
+    },
+    "travel_agencies": {
+      "heading": "Travel Agencies in Armenia",
+      "subtitle": "Findex works with travel agencies across Armenia, so you can send one request and get offers from several - see below who is currently taking requests.",
+      "stat_count": "Agencies listed",
+      "cta": "Send a Travel Request",
+      "meta_title": "Travel Agencies in Armenia — Findex",
+      "meta_description": "Browse travel agencies in Armenia partnered with Findex. Request a trip quote once and compare offers from several agencies side by side."
+    },
+    "insurance": {
+      "heading": "Insurance Companies in Armenia",
+      "subtitle": "Every insurance company Findex tracks, in one place. Read reviews from real customers before requesting a quote.",
+      "stat_count": "Companies listed",
+      "cta": "Get an Auto Insurance Quote",
+      "meta_title": "Insurance Companies in Armenia — Findex",
+      "meta_description": "Browse insurance companies in Armenia partnered with Findex, and read real customer reviews before requesting a quote."
+    }
   }
 }

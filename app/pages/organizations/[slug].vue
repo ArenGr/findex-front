@@ -112,13 +112,17 @@ useJsonLd({
         </div>
       </div>
 
-      <a
-        v-if="organization.website"
-        :href="organization.website"
-        target="_blank"
-        rel="noopener noreferrer nofollow"
-        class="text-sm text-accent-blue hover:underline"
-      >{{ t('organizations.visit_website') }}</a>
+      <div class="flex shrink-0 items-center gap-4">
+        <CompareToggle :organization="organization" />
+
+        <a
+          v-if="organization.website"
+          :href="organization.website"
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          class="text-sm text-accent-blue hover:underline"
+        >{{ t('organizations.visit_website') }}</a>
+      </div>
     </header>
 
     <p v-if="description" class="mt-6 max-w-[70ch] text-base text-body-text">{{ description }}</p>
