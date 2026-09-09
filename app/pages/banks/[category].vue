@@ -15,6 +15,7 @@ import type { BankCategory } from '~/types/api'
  */
 const route = useRoute()
 const { t } = useI18n()
+const localePath = useLocalePath()
 
 const slug = computed(() => String(route.params.category))
 
@@ -39,18 +40,27 @@ useFindexSeo({
 </script>
 
 <template>
-  <AppContainer class="py-16 pb-28">
-    <div class="mx-auto max-w-2xl text-center">
-      <h1 class="font-heading text-2xl font-bold lg:text-3xl">{{ t(`banks.category.${slug}.title`) }}</h1>
-      <p class="mt-3 text-base text-muted">{{ t(`banks.category.${slug}.intro`) }}</p>
-    </div>
+  <div>
+    <PageHero :title="t(`banks.category.${slug}.title`)" :subtitle="t(`banks.category.${slug}.intro`)">
+      <template #eyebrow>
+        <NuxtLink
+          :to="localePath('/banks')"
+          class="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary transition hover:bg-primary/15"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+          {{ t('banks.back_to_all') }}
+        </NuxtLink>
+      </template>
+    </PageHero>
 
-    <AppCard class="mx-auto mt-10 max-w-2xl text-center">
-      <AppBadge tone="accent">{{ t('banks.sample_label') }}</AppBadge>
-      <p class="mt-3 text-base text-body-text">{{ t('banks.sample_body') }}</p>
-      <AppButton class="mt-5" :as="'a'" :href="$localePath('/contact')">
-        {{ t('banks.sample_cta') }}
-      </AppButton>
-    </AppCard>
-  </AppContainer>
+    <AppContainer class="pt-10 pb-16">
+      <AppCard class="mx-auto max-w-2xl text-center">
+        <AppBadge tone="accent">{{ t('banks.sample_label') }}</AppBadge>
+        <p class="mt-3 text-base text-body-text">{{ t('banks.sample_body') }}</p>
+        <AppButton class="mt-5" :as="'a'" :href="localePath('/contact')">
+          {{ t('banks.sample_cta') }}
+        </AppButton>
+      </AppCard>
+    </AppContainer>
+  </div>
 </template>

@@ -87,7 +87,7 @@ useFindexSeo({
       <label class="flex flex-col gap-1">
         <span class="text-xs font-medium text-muted">{{ t('rates.currency_label') }}</span>
         <select
-          class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+          class="field"
           :value="code"
           @change="apply({ currency: ($event.target as HTMLSelectElement).value })"
         >

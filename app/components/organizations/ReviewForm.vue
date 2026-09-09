@@ -110,7 +110,7 @@ async function submit() {
         <textarea
           v-model="form.comment"
           rows="4"
-          class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+          class="field"
           :placeholder="t('organizations.review_comment_placeholder')"
           :aria-invalid="Boolean(errors.comment)"
         />
@@ -122,7 +122,7 @@ async function submit() {
         <input
           v-model="form.guest_name"
           type="text"
-          class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+          class="field"
           :aria-invalid="Boolean(errors.guest_name)"
         >
         <span v-if="errors.guest_name" class="text-sm text-accent-red">{{ errors.guest_name }}</span>
@@ -132,7 +132,7 @@ async function submit() {
         <span class="text-sm font-medium text-muted">{{ t('organizations.review_branch') }}</span>
         <select
           v-model="form.branch_id"
-          class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+          class="field"
         >
           <option value="">{{ t('organizations.review_branch_none') }}</option>
           <option v-for="branch in branchOptions" :key="branch.id" :value="branch.id">

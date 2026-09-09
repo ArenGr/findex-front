@@ -135,7 +135,7 @@ useFindexSeo({
               <span class="text-sm font-medium text-muted">{{ t('exchange.amount') }}</span>
               <input
                 v-model="form.amount" type="number" inputmode="decimal" min="0"
-                class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+                class="field"
               >
               <span v-if="errors.amount" class="text-sm text-accent-red">{{ errors.amount }}</span>
               <span v-else-if="minimum" class="text-xs text-subtle">
@@ -147,7 +147,7 @@ useFindexSeo({
               <span class="text-sm font-medium text-muted">{{ t('rates.currency_label') }}</span>
               <select
                 v-model="form.currency_code"
-                class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+                class="field"
               >
                 <option v-for="currency in options.data.currencies" :key="currency.code" :value="currency.code">
                   {{ currency.code }}
@@ -161,7 +161,7 @@ useFindexSeo({
               <span class="text-sm font-medium text-muted">{{ t('exchange.city') }}</span>
               <select
                 v-model="form.preferred_city"
-                class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+                class="field"
               >
                 <option value="">{{ t('exchange.city_any') }}</option>
                 <option v-for="city in options.data.cities" :key="city" :value="city">{{ city }}</option>
@@ -172,7 +172,7 @@ useFindexSeo({
               <span class="text-sm font-medium text-muted">{{ t('exchange.valid_for') }}</span>
               <select
                 v-model="form.valid_for"
-                class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+                class="field"
               >
                 <option v-for="window in options.data.valid_for" :key="window" :value="window">
                   {{ t(`exchange.window.${window}`) }}
@@ -185,7 +185,7 @@ useFindexSeo({
             <span class="text-sm font-medium text-muted">{{ t('exchange.your_email') }}</span>
             <input
               v-model="form.guest_email" type="email" autocomplete="email"
-              class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+              class="field"
             >
             <span v-if="errors.guest_email" class="text-sm text-accent-red">{{ errors.guest_email }}</span>
             <span v-else class="text-xs text-subtle">{{ t('exchange.email_note') }}</span>

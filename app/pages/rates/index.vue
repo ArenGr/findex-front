@@ -154,149 +154,150 @@ useFindexSeo({
 </script>
 
 <template>
-  <AppContainer class="py-10">
-    <header class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <h1 class="text-3xl font-bold">{{ t('rates.board.heading', { code: query.currency }) }}</h1>
-        <p class="mt-2 max-w-[65ch] text-base text-muted">
-          {{ t('rates.board.subheading', {
-            code: query.currency,
-            count: meta.market.organizations,
-          }) }}
-        </p>
-      </div>
-
+  <div>
+    <PageHero
+      :title="t('rates.board.heading', { code: query.currency })"
+      :subtitle="t('rates.board.subheading', {
+        code: query.currency,
+        count: meta.market.organizations,
+      })"
+    >
+      <!-- Buying or selling is the question the whole board answers, so the
+           switch belongs with the sentence that poses it rather than above
+           the table it happens to reorder. -->
       <IntentToggle
         :model-value="meta.intent"
         :currency-code="query.currency"
         @update:model-value="apply({ intent: $event, sort: undefined, dir: undefined })"
       />
-    </header>
+    </PageHero>
 
-    <!-- Said once about the board rather than repeated on every row. -->
-    <div
-      v-if="meta.market.all_stale && meta.market.rates > 0"
-      class="mt-6 rounded-card border border-accent-yellow/40 bg-accent-yellow/10 px-4 py-3 text-sm text-ink"
-    >
-      {{ t('rates.stale_notice') }}
-    </div>
+    <AppContainer class="pt-9 pb-12">
+      <!-- Said once about the board rather than repeated on every row. -->
+      <div
+        v-if="meta.market.all_stale && meta.market.rates > 0"
+        class="rounded-card border border-accent-yellow/40 bg-accent-yellow/10 px-4 py-3 text-sm text-ink"
+      >
+        {{ t('rates.stale_notice') }}
+      </div>
 
-    <section class="mt-8">
-      <h2 class="sr-only">{{ t('rates.summary_heading') }}</h2>
-      <MarketSummary
-        :market="meta.market"
-        :intent="meta.intent"
-        :currency-code="query.currency"
-        :amount="meta.amount"
-      />
-    </section>
+      <section class="mt-8 first:mt-0">
+        <h2 class="sr-only">{{ t('rates.summary_heading') }}</h2>
+        <MarketSummary
+          :market="meta.market"
+          :intent="meta.intent"
+          :currency-code="query.currency"
+          :amount="meta.amount"
+        />
+      </section>
 
-    <section class="mt-8">
-      <h2 class="sr-only">{{ t('rates.filters_heading') }}</h2>
-      <BoardFilters
-        v-if="filterOptions"
-        :options="filterOptions.data"
-        :available-rate-types="meta.available_rate_types"
-        :currency="query.currency"
-        :rate-type="meta.rate_type"
-        :org-type="query.org_type ?? ''"
-        :organization="query.organization ?? ''"
-        :city="query.city ?? ''"
-        :open-now="query.open === '1'"
-        :search="query.q ?? ''"
-        :amount="query.amount ?? ''"
-        @change="apply"
-        @locate="findNearby"
-        @reset="reset"
-      />
+      <section class="mt-8">
+        <h2 class="sr-only">{{ t('rates.filters_heading') }}</h2>
+        <BoardFilters
+          v-if="filterOptions"
+          :options="filterOptions.data"
+          :available-rate-types="meta.available_rate_types"
+          :currency="query.currency"
+          :rate-type="meta.rate_type"
+          :org-type="query.org_type ?? ''"
+          :organization="query.organization ?? ''"
+          :city="query.city ?? ''"
+          :open-now="query.open === '1'"
+          :search="query.q ?? ''"
+          :amount="query.amount ?? ''"
+          @change="apply"
+          @locate="findNearby"
+          @reset="reset"
+        />
 
-      <p v-if="locating" class="mt-2 text-sm text-muted">{{ t('rates.locating') }}</p>
-      <p v-if="locationError" class="mt-2 text-sm text-accent-red">{{ locationError }}</p>
-    </section>
+        <p v-if="locating" class="mt-2 text-sm text-muted">{{ t('rates.locating') }}</p>
+        <p v-if="locationError" class="mt-2 text-sm text-accent-red">{{ locationError }}</p>
+      </section>
 
-    <section class="mt-6" :aria-busy="pending">
-      <h2 class="sr-only">{{ t('rates.table_heading') }}</h2>
+      <section class="mt-6" :aria-busy="pending">
+        <h2 class="sr-only">{{ t('rates.table_heading') }}</h2>
 
-      <BoardTable
-        v-if="board!.data.length > 0"
-        :rates="board!.data"
-        :intent="meta.intent"
-        :sort="meta.sort"
-        :direction="meta.direction"
-        :currency-code="query.currency"
-        :amount="meta.amount"
-        :has-location="hasLocation"
-        @sort="sortBy"
-      />
+        <BoardTable
+          v-if="board!.data.length > 0"
+          :rates="board!.data"
+          :intent="meta.intent"
+          :sort="meta.sort"
+          :direction="meta.direction"
+          :currency-code="query.currency"
+          :amount="meta.amount"
+          :has-location="hasLocation"
+          @sort="sortBy"
+        />
 
-      <!-- An empty board is never a dead end: the API names a rate type that
-           does have rows, so the way out is one click. -->
-      <AppCard v-else class="text-center">
-        <p class="text-base text-muted">
-          {{ meta.is_narrowed ? t('rates.empty_filtered') : t('rates.empty', { code: query.currency }) }}
+        <!-- An empty board is never a dead end: the API names a rate type that
+             does have rows, so the way out is one click. -->
+        <AppCard v-else class="text-center">
+          <p class="text-base text-muted">
+            {{ meta.is_narrowed ? t('rates.empty_filtered') : t('rates.empty', { code: query.currency }) }}
+          </p>
+
+          <div class="mt-4 flex flex-wrap justify-center gap-3">
+            <AppButton v-if="meta.is_narrowed" variant="secondary" size="sm" @click="reset">
+              {{ t('rates.reset') }}
+            </AppButton>
+
+            <AppButton
+              v-if="meta.suggested_rate_type"
+              size="sm"
+              @click="apply({ type: meta.suggested_rate_type })"
+            >
+              {{ t('rates.try_type', { type: t(`rates.rate_type.${meta.suggested_rate_type}`) }) }}
+            </AppButton>
+          </div>
+        </AppCard>
+      </section>
+
+      <nav
+        v-if="pagination.last_page > 1"
+        class="mt-6 flex items-center justify-between"
+        :aria-label="t('rates.pagination_label')"
+      >
+        <AppButton
+          variant="secondary"
+          size="sm"
+          :disabled="pagination.page <= 1"
+          @click="apply({ page: String(pagination.page - 1) })"
+        >
+          {{ t('rates.pagination_previous') }}
+        </AppButton>
+
+        <span class="text-sm text-muted">
+          {{ t('rates.pagination_position', { page: pagination.page, of: pagination.last_page }) }}
+        </span>
+
+        <AppButton
+          variant="secondary"
+          size="sm"
+          :disabled="pagination.page >= pagination.last_page"
+          @click="apply({ page: String(pagination.page + 1) })"
+        >
+          {{ t('rates.pagination_next') }}
+        </AppButton>
+      </nav>
+
+      <!-- The official reference rate, kept apart from the board: it is
+           published for information, not a counter anyone can walk up to. -->
+      <AppCard v-if="meta.central_bank" class="mt-6">
+        <p class="text-sm text-muted">
+          {{ t('rates.central_bank_reference', {
+            code: query.currency,
+            rate: meta.central_bank.buy_rate,
+          }) }}
         </p>
-
-        <div class="mt-4 flex flex-wrap justify-center gap-3">
-          <AppButton v-if="meta.is_narrowed" variant="secondary" size="sm" @click="reset">
-            {{ t('rates.reset') }}
-          </AppButton>
-
-          <AppButton
-            v-if="meta.suggested_rate_type"
-            size="sm"
-            @click="apply({ type: meta.suggested_rate_type })"
-          >
-            {{ t('rates.try_type', { type: t(`rates.rate_type.${meta.suggested_rate_type}`) }) }}
-          </AppButton>
-        </div>
       </AppCard>
-    </section>
 
-    <nav
-      v-if="pagination.last_page > 1"
-      class="mt-6 flex items-center justify-between"
-      :aria-label="t('rates.pagination_label')"
-    >
-      <AppButton
-        variant="secondary"
-        size="sm"
-        :disabled="pagination.page <= 1"
-        @click="apply({ page: String(pagination.page - 1) })"
-      >
-        {{ t('rates.pagination_previous') }}
-      </AppButton>
+      <p class="mt-6 max-w-[70ch] text-xs text-subtle">{{ t('rates.disclaimer') }}</p>
 
-      <span class="text-sm text-muted">
-        {{ t('rates.pagination_position', { page: pagination.page, of: pagination.last_page }) }}
-      </span>
-
-      <AppButton
-        variant="secondary"
-        size="sm"
-        :disabled="pagination.page >= pagination.last_page"
-        @click="apply({ page: String(pagination.page + 1) })"
-      >
-        {{ t('rates.pagination_next') }}
-      </AppButton>
-    </nav>
-
-    <!-- The official reference rate, kept apart from the board: it is
-         published for information, not a counter anyone can walk up to. -->
-    <AppCard v-if="meta.central_bank" class="mt-6">
-      <p class="text-sm text-muted">
-        {{ t('rates.central_bank_reference', {
-          code: query.currency,
-          rate: meta.central_bank.buy_rate,
-        }) }}
+      <p class="mt-4 text-sm">
+        <NuxtLink :to="localePath(`/rates/${query.currency.toLowerCase()}`)" class="text-accent-blue hover:underline">
+          {{ t('rates.landing.compare_all', { code: query.currency }) }}
+        </NuxtLink>
       </p>
-    </AppCard>
-
-    <p class="mt-6 max-w-[70ch] text-xs text-subtle">{{ t('rates.disclaimer') }}</p>
-
-    <p class="mt-4 text-sm">
-      <NuxtLink :to="localePath(`/rates/${query.currency.toLowerCase()}`)" class="text-accent-blue hover:underline">
-        {{ t('rates.landing.compare_all', { code: query.currency }) }}
-      </NuxtLink>
-    </p>
-  </AppContainer>
+    </AppContainer>
+  </div>
 </template>

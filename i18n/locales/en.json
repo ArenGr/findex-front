@@ -1,10 +1,10 @@
 {
   "nav": {
-    "rates": "Exchange rates",
+    "rates": "Exchange Rates",
     "organizations": "Organizations",
-    "banks": "Banks",
+    "banks": "Banking",
     "travel": "Travel",
-    "about": "About",
+    "about": "About Us",
     "faq": "FAQ",
     "terms": "Terms",
     "privacy": "Privacy",
@@ -16,7 +16,14 @@
     "careers": "Careers",
     "cookies": "Cookies",
     "exchange": "Exchange",
-    "insurance": "Insurance"
+    "insurance": "Insurance",
+    "home": "Home",
+    "menu": "Menu",
+    "banking_groups": {
+      "loans": "Loans",
+      "cards": "Cards",
+      "saving": "Saving & Investing"
+    }
   },
   "rates": {
     "all_heading": "Exchange Rates",
@@ -277,7 +284,8 @@
         "title": "Student loans",
         "intro": "Education financing and its terms."
       }
-    }
+    },
+    "back_to_all": "Back to all banks"
   },
   "mortgages": {
     "heading": "Compare mortgage rates in Armenia",
@@ -891,5 +899,46 @@
     "declined_note": "Did not price this vehicle: {names}.",
     "results_note": "Prices come from the insurers' own systems. You buy the policy from the insurer, not from Findex.",
     "new_request": "Price another vehicle"
+  },
+  "footer": {
+    "download_app": "Download the app",
+    "app_store": "App Store",
+    "copyright": "© {year} Findex. All rights reserved.",
+    "disclaimer": "Findex strives to keep its information accurate and up to date. However, terms published by financial institutions can change - always verify the final terms on the institution's own official sources.",
+    "columns": {
+      "rates": {
+        "title": "Rates",
+        "links": {
+          "rates": "Exchange rates",
+          "history": "Rate history",
+          "compare": "Compare"
+        }
+      },
+      "company": {
+        "title": "Company",
+        "links": {
+          "about": "About Us",
+          "team": "Team",
+          "careers": "Careers",
+          "news": "News"
+        }
+      },
+      "help": {
+        "title": "Help",
+        "links": {
+          "help_center": "Help Center",
+          "faq": "FAQ",
+          "contact": "Contact Us"
+        }
+      },
+      "legal": {
+        "title": "Legal",
+        "links": {
+          "terms": "Terms of Use",
+          "privacy": "Privacy Policy",
+          "cookies": "Cookie Policy"
+        }
+      }
+    }
   }
 }

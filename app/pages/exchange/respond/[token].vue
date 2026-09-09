@@ -167,7 +167,7 @@ useFindexSeo({
             <span class="text-sm font-medium text-muted">{{ t('exchange.your_rate') }}</span>
             <input
               v-model="offeredRate" type="number" step="0.0001" inputmode="decimal"
-              class="tabular rounded-card border border-border-subtle bg-surface px-3 py-2 text-lg"
+              class="field tabular text-lg"
             >
             <span v-if="errors.offered_rate" class="text-sm text-accent-red">{{ errors.offered_rate }}</span>
           </label>
@@ -180,7 +180,7 @@ useFindexSeo({
             <span class="text-sm font-medium text-muted">{{ t('exchange.office_note') }}</span>
             <textarea
               v-model="replyText" rows="2"
-              class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+              class="field"
               :placeholder="t('exchange.office_note_placeholder')"
             />
           </label>

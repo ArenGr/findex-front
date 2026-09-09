@@ -6,6 +6,8 @@ const { locale } = useI18n()
 useHead({
   htmlAttrs: computed(() => ({ lang: locale.value })),
 })
+
+useFontPreloads()
 </script>
 
 <template>

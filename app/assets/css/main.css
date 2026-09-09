@@ -1,11 +1,30 @@
 @import "tailwindcss";
+@import "./fonts-freesans.css";
+@import "./fonts-vendor.css";
+@import "./fonts-fallbacks.css";
 
 /*
  * The Findex design system.
  */
 @theme {
-    --font-sans: "FreeSans", ui-sans-serif, system-ui, sans-serif;
-    --font-heading: "Montserrat", var(--font-sans);
+    /*
+     * The three brand faces, from the Findex style guide: FreeSans for
+     * English/Armenian body and UI text, Montserrat for headings, Allerta
+     * Stencil for the logo wordmark and nothing else.
+     *
+     * Each real face is followed by its metric-matched fallback from
+     * fonts-fallbacks.css, which renders from a font the visitor already has,
+     * resized and re-baselined to occupy exactly the space the real face
+     * would. Without them the generic families below take over and the text
+     * visibly resizes when the real one lands - or never stops being wrong,
+     * since FreeSans is font-display: optional.
+     */
+    --font-sans:
+        "FreeSans", "FreeSans fallback", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+    --font-heading: "Montserrat", "Montserrat fallback", var(--font-sans);
+    --font-logo: "Allerta Stencil", "Allerta Stencil fallback", var(--font-sans);
     --font-numeric: ui-monospace, "SF Mono", Menlo, monospace;
 
     /* Brand */
@@ -21,6 +40,33 @@
      * inlined so the two sides stay in step wherever a rate is shown.
      */
     --color-accent-red: #ba1a1a;
+
+    /* Hero carousel per-slide accents, and the nav glyph hues that borrow
+       from them. From the documented brand palette (the old application's
+       /style-guide page). */
+    --color-slide-green: #607e34;
+    --color-slide-blue: #87b8f5;
+    --color-slide-yellow: #f8d97e;
+    --color-slide-pink: #feb2b9;
+    --color-slide-purple: #dcb0e9;
+
+    /* Solid equivalent of slide-green at 20% over white. The hero badge's
+       rotated "tail" square and the pill it sits behind share one colour
+       class, and two translucent layers of the same colour do not compound to
+       themselves - the overlap showed as a visibly darker sliver. This is that
+       wash, pre-mixed to a solid colour instead. */
+    --color-slide-green-pastel: #dfe5d6;
+
+    /* Services-grid category colours - soft rather than saturated, so they fit
+       the khaki-and-yellow brand without turning the homepage into a rainbow. */
+    --color-currency-tint: #eaf3ff;
+    --color-currency-line: #c7ddf7;
+    --color-cards-tint: #ecf7ef;
+    --color-cards-line: #cbe7d1;
+    --color-insurance-tint: #fff8e8;
+    --color-insurance-line: #f1e1a6;
+    --color-travel-tint: #eef5ff;
+    --color-travel-line: #c9dbf8;
 
     /* Neutrals */
     --color-ink: #161515;
@@ -62,6 +108,177 @@
     --radius-card: 0.75rem;
 }
 
+/*
+ * The component layer, ported from the old application rather than reinvented.
+ *
+ * The first migration pass carried the colour tokens and the type scale across
+ * and then built new primitives on top of them, which is why the pages came out
+ * recognisably Findex-coloured and not actually Findex. The radii, the paddings,
+ * the shadow, the hover and the column width are the design, and they live here
+ * now - one definition each, exactly as they were.
+ */
+
+/*
+ * The site's column. 1360px, with gutters that widen with the viewport.
+ *
+ * Not Tailwind's container: this is measured, and a page that sets its own
+ * max-width drifts out of alignment with every other page's header and footer.
+ */
+@utility site-container {
+    margin-inline: auto;
+    max-width: 1360px;
+    padding-inline: 1rem;
+
+    @media (width >= 40rem) {
+        padding-inline: 1.5rem;
+    }
+
+    @media (width >= 64rem) {
+        padding-inline: 2.5rem;
+    }
+}
+
+/*
+ * Buttons and fields.
+ *
+ * One definition each, so a page cannot invent its own. In the old application
+ * these replaced three paddings, five radii and three input shells in
+ * circulation, with about sixty buttons square and forty rounded.
+ *
+ * The hover is the home page's - lift and deepen the shadow - kept because it
+ * is the most recognisable thing about the site's buttons, with the pieces it
+ * was missing: it settles again on press, it shows a focus ring for anyone on a
+ * keyboard, it stops lifting when disabled, and it holds still for anyone who
+ * asked their system not to animate.
+ */
+@utility btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    padding-inline: 1.25rem;
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    text-align: center;
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-duration: 200ms;
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 30%, transparent);
+    }
+
+    &:disabled,
+    &[aria-disabled="true"] {
+        cursor: not-allowed;
+        opacity: 0.55;
+        transform: none;
+        box-shadow: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition-duration: 0ms;
+
+        &:hover {
+            transform: none;
+        }
+    }
+}
+
+@utility btn-primary {
+    background-color: var(--color-primary);
+    color: #fff;
+    box-shadow: 0 1px 2px rgb(24 29 18 / 0.06);
+
+    &:hover:not(:disabled) {
+        background-color: var(--color-primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px -6px color-mix(in oklab, var(--color-primary) 70%, transparent);
+    }
+
+    &:active:not(:disabled) {
+        transform: translateY(0);
+    }
+}
+
+@utility btn-secondary {
+    background-color: #fff;
+    color: var(--color-ink);
+    border: 1px solid var(--color-placeholder);
+
+    &:hover:not(:disabled) {
+        border-color: var(--color-primary);
+        background-color: color-mix(in oklab, var(--color-primary) 8%, #fff);
+        color: var(--color-primary);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px -8px rgb(24 29 18 / 0.28);
+    }
+
+    &:active:not(:disabled) {
+        transform: translateY(0);
+    }
+}
+
+@utility btn-ghost {
+    color: var(--color-primary);
+    padding-inline: 0;
+    min-height: 0;
+
+    &:hover:not(:disabled) {
+        text-decoration-line: underline;
+    }
+}
+
+/* The text field every form shares. */
+@utility field {
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-border-muted);
+    background-color: #fff;
+    padding-inline: 1rem;
+    padding-block: 0.625rem;
+    font-size: 0.875rem;
+    color: var(--color-ink);
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-duration: 200ms;
+
+    &::placeholder {
+        color: color-mix(in oklab, var(--color-subtle) 75%, transparent);
+    }
+
+    &:hover:not(:disabled):not(:focus) {
+        border-color: color-mix(in oklab, var(--color-primary) 55%, var(--color-border-muted));
+    }
+
+    &:focus {
+        outline: none;
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 18%, transparent);
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        background-color: color-mix(in oklab, var(--color-placeholder) 25%, #fff);
+        opacity: 0.7;
+    }
+}
+
+/*
+ * The content card: soft ambient shadow, generous radius, white ground.
+ *
+ * rounded-3xl and a 4px/20px shadow at 5% - not a hairline box. This is the
+ * single biggest reason the migrated pages did not look like Findex.
+ */
+@utility card-surface {
+    border-radius: 1.5rem;
+    border: 1px solid var(--color-placeholder);
+    background-color: #fff;
+    box-shadow: 0 4px 20px rgb(0 0 0 / 0.05);
+}
+
 @layer base {
     body {
         @apply bg-surface text-body-text font-sans antialiased;
@@ -79,5 +296,27 @@
 
     :focus-visible {
         @apply outline-2 outline-offset-2 outline-primary;
+    }
+
+    /*
+     * iOS Safari zooms the whole page in when a focused form field's
+     * font-size is below 16px - deliberate "make this readable" behaviour,
+     * but it feels broken to someone who did not ask to zoom. Every field in
+     * this app is text-sm for visual consistency with the rest of the UI, so
+     * this targets only the mobile width where the zoom actually fires rather
+     * than bumping the size (and disrupting the design) everywhere.
+     */
+    @media (width < 40rem) {
+        input, select, textarea {
+            font-size: 16px;
+        }
+    }
+
+    /*
+     * WebKit shows a grey tap-flash on any tappable element by default, which
+     * looks inconsistent against this app's own hover and active states.
+     */
+    a, button {
+        -webkit-tap-highlight-color: transparent;
     }
 }

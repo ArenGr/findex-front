@@ -146,7 +146,7 @@ async function submit() {
             <input
               v-model="search"
               type="search"
-              class="w-full rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+              class="field"
               :placeholder="t('travel.search_country')"
             >
           </label>
@@ -197,7 +197,7 @@ async function submit() {
             <span class="text-sm font-medium text-muted">{{ t('travel.check_in') }}</span>
             <input
               v-model="draft.check_in" type="date" :min="today"
-              class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+              class="field"
             >
             <span v-if="errors.check_in" class="text-sm text-accent-red">{{ errors.check_in }}</span>
           </label>
@@ -206,7 +206,7 @@ async function submit() {
             <span class="text-sm font-medium text-muted">{{ t('travel.check_out') }}</span>
             <input
               v-model="draft.check_out" type="date" :min="draft.check_in || today"
-              class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+              class="field"
             >
             <span v-if="errors.check_out" class="text-sm text-accent-red">{{ errors.check_out }}</span>
           </label>
@@ -214,7 +214,7 @@ async function submit() {
 
         <label class="flex flex-col gap-1">
           <span class="text-sm font-medium text-muted">{{ t('travel.date_flexibility') }}</span>
-          <select v-model="draft.date_flexibility" class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm">
+          <select v-model="draft.date_flexibility" class="field">
             <option value="">{{ t('travel.dates_exact') }}</option>
             <option v-for="option in options.data.date_flexibility" :key="option" :value="option">
               {{ t(`travel.flexibility.${option}`) }}
@@ -227,7 +227,7 @@ async function submit() {
             <span class="text-sm font-medium text-muted">{{ t('travel.adults') }}</span>
             <input
               v-model.number="draft.adults" type="number" min="1" :max="options.meta.max_adults"
-              class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+              class="field"
             >
           </label>
 
@@ -235,7 +235,7 @@ async function submit() {
             <span class="text-sm font-medium text-muted">{{ t('travel.children') }}</span>
             <input
               v-model.number="draft.children" type="number" min="0" :max="options.meta.max_children"
-              class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+              class="field"
             >
           </label>
         </div>
@@ -250,7 +250,7 @@ async function submit() {
               <input
                 v-model.number="draft.child_ages[index]"
                 type="number" min="0" :max="options.meta.max_child_age"
-                class="w-16 rounded-card border border-border-subtle bg-surface px-2 py-1.5 text-sm"
+                class="field w-16 px-2 py-1.5"
               >
             </label>
           </div>
@@ -261,7 +261,7 @@ async function submit() {
           <span class="text-sm font-medium text-muted">{{ t('travel.departure') }}</span>
           <input
             v-model="draft.departure_location" type="text"
-            class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+            class="field"
           >
           <span v-if="errors.departure_location" class="text-sm text-accent-red">{{ errors.departure_location }}</span>
         </label>
@@ -274,7 +274,7 @@ async function submit() {
         <div class="grid gap-4 sm:grid-cols-2">
           <label class="flex flex-col gap-1">
             <span class="text-sm font-medium text-muted">{{ t('travel.flights') }}</span>
-            <select v-model="draft.flight_preference" class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm">
+            <select v-model="draft.flight_preference" class="field">
               <option v-for="option in options.data.flight_preferences" :key="option" :value="option">
                 {{ t(`travel.flight.${option}`) }}
               </option>
@@ -283,7 +283,7 @@ async function submit() {
 
           <label class="flex flex-col gap-1">
             <span class="text-sm font-medium text-muted">{{ t('travel.hotel_class') }}</span>
-            <select v-model="draft.hotel_preference" class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm">
+            <select v-model="draft.hotel_preference" class="field">
               <option v-for="option in options.data.hotel_preferences" :key="option" :value="option">
                 {{ option === 'any' ? t('travel.hotel.any') : t('travel.hotel.stars', { count: Number(option) }) }}
               </option>
@@ -292,7 +292,7 @@ async function submit() {
 
           <label class="flex flex-col gap-1">
             <span class="text-sm font-medium text-muted">{{ t('travel.meals') }}</span>
-            <select v-model="draft.meal_preference" class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm">
+            <select v-model="draft.meal_preference" class="field">
               <option v-for="option in options.data.meal_preferences" :key="option" :value="option">
                 {{ t(`travel.meal.${option}`) }}
               </option>
@@ -301,7 +301,7 @@ async function submit() {
 
           <label class="flex flex-col gap-1">
             <span class="text-sm font-medium text-muted">{{ t('travel.budget') }}</span>
-            <select v-model="draft.budget_band" class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm">
+            <select v-model="draft.budget_band" class="field">
               <option value="">{{ t('travel.budget_unsure') }}</option>
               <option v-for="band in options.data.budget_bands" :key="band.key" :value="band.key">
                 {{ t(`travel.budget_band.${band.key}`) }}
@@ -339,7 +339,7 @@ async function submit() {
           <span class="text-sm font-medium text-muted">{{ t('travel.hotel_name') }}</span>
           <input
             v-model="draft.hotel_name" type="text"
-            class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+            class="field"
             :placeholder="t('travel.hotel_name_placeholder')"
           >
         </label>
@@ -348,7 +348,7 @@ async function submit() {
           <span class="text-sm font-medium text-muted">{{ t('travel.notes') }}</span>
           <textarea
             v-model="draft.notes" rows="3"
-            class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+            class="field"
             :placeholder="t('travel.notes_placeholder')"
           />
         </label>
@@ -365,7 +365,7 @@ async function submit() {
             <span class="text-sm font-medium text-muted">{{ t('travel.your_name') }}</span>
             <input
               v-model="draft.guest_name" type="text" autocomplete="name"
-              class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+              class="field"
             >
             <span v-if="errors.guest_name" class="text-sm text-accent-red">{{ errors.guest_name }}</span>
           </label>
@@ -374,7 +374,7 @@ async function submit() {
             <span class="text-sm font-medium text-muted">{{ t('travel.your_email') }}</span>
             <input
               v-model="draft.guest_email" type="email" autocomplete="email"
-              class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+              class="field"
             >
             <span v-if="errors.guest_email" class="text-sm text-accent-red">{{ errors.guest_email }}</span>
           </label>

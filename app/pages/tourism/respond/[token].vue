@@ -257,7 +257,7 @@ useFindexSeo({
                   <span class="text-sm text-muted">{{ t('travel.respond_price') }}</span>
                   <input
                     v-model="option.price_amount" type="number" min="1" inputmode="numeric"
-                    class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+                    class="field"
                   >
                   <span v-if="errors[`suggestions.${index}.price_amount`]" class="text-sm text-accent-red">
                     {{ errors[`suggestions.${index}.price_amount`] }}
@@ -268,7 +268,7 @@ useFindexSeo({
                   <span class="text-sm text-muted">{{ t('rates.currency_label') }}</span>
                   <select
                     v-model="option.price_currency"
-                    class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+                    class="field"
                   >
                     <option v-for="currency in meta.currencies" :key="currency" :value="currency">{{ currency }}</option>
                   </select>
@@ -278,7 +278,7 @@ useFindexSeo({
                   <span class="text-sm text-muted">{{ t('travel.respond_hotel') }}</span>
                   <input
                     v-model="option.offered_hotel_name" type="text"
-                    class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+                    class="field"
                   >
                 </label>
 
@@ -286,7 +286,7 @@ useFindexSeo({
                   <span class="text-sm text-muted">{{ t('travel.respond_stars') }}</span>
                   <select
                     v-model="option.hotel_stars"
-                    class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+                    class="field"
                   >
                     <option value="">—</option>
                     <option v-for="star in [1, 2, 3, 4, 5]" :key="star" :value="String(star)">{{ star }}</option>
@@ -297,7 +297,7 @@ useFindexSeo({
                   <span class="text-sm text-muted">{{ t('travel.meals') }}</span>
                   <select
                     v-model="option.meal_plan"
-                    class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+                    class="field"
                   >
                     <option v-for="plan in ['room_only', 'breakfast', 'half_board', 'full_board', 'all_inclusive']" :key="plan" :value="plan">
                       {{ t(`travel.meal.${plan === 'room_only' ? 'any' : plan}`) }}
@@ -325,7 +325,7 @@ useFindexSeo({
                 <span class="text-sm text-muted">{{ t('travel.respond_inclusions') }}</span>
                 <textarea
                   v-model="option.inclusions" rows="2"
-                  class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+                  class="field"
                 />
               </label>
             </AppCard>
@@ -345,7 +345,7 @@ useFindexSeo({
             <span class="text-sm text-muted">{{ t('travel.respond_note') }}</span>
             <textarea
               v-model="form.reply_text" rows="3"
-              class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+              class="field"
             />
           </label>
 
@@ -353,7 +353,7 @@ useFindexSeo({
             <span class="text-sm text-muted">{{ t('travel.respond_phone') }}</span>
             <input
               v-model="form.contact_phone" type="tel"
-              class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+              class="field"
             >
           </label>
 
@@ -361,7 +361,7 @@ useFindexSeo({
             <span class="text-sm text-muted">{{ t('travel.respond_valid_until') }}</span>
             <input
               v-model="form.valid_until" type="date"
-              class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+              class="field"
             >
             <span v-if="errors.valid_until" class="text-sm text-accent-red">{{ errors.valid_until }}</span>
           </label>

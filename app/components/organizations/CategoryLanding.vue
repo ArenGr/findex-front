@@ -77,7 +77,7 @@ useFindexSeo({
         <span class="sr-only">{{ t('organizations.search_label') }}</span>
         <input
           type="search"
-          class="w-full rounded-card border border-border-subtle bg-surface px-3 py-2.5 text-sm"
+          class="field"
           :placeholder="t('organizations.search_placeholder')"
           :value="search ?? ''"
           @input="setSearch(($event.target as HTMLInputElement).value)"

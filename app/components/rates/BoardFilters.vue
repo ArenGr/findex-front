@@ -39,7 +39,7 @@ const hasOrgTypes = computed(() => props.options.organization_types.length > 1)
     <label class="flex flex-col gap-1">
       <span class="text-xs font-medium text-muted">{{ t('rates.currency_label') }}</span>
       <select
-        class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+        class="field"
         :value="currency"
         @change="emit('change', { currency: ($event.target as HTMLSelectElement).value })"
       >
@@ -52,7 +52,7 @@ const hasOrgTypes = computed(() => props.options.organization_types.length > 1)
     <label class="flex flex-col gap-1">
       <span class="text-xs font-medium text-muted">{{ t('rates.type_label') }}</span>
       <select
-        class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+        class="field"
         :value="rateType"
         @change="emit('change', { type: ($event.target as HTMLSelectElement).value })"
       >
@@ -65,7 +65,7 @@ const hasOrgTypes = computed(() => props.options.organization_types.length > 1)
     <label v-if="hasOrgTypes" class="flex flex-col gap-1">
       <span class="text-xs font-medium text-muted">{{ t('rates.market_label') }}</span>
       <select
-        class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+        class="field"
         :value="orgType"
         @change="emit('change', { org_type: ($event.target as HTMLSelectElement).value })"
       >
@@ -79,7 +79,7 @@ const hasOrgTypes = computed(() => props.options.organization_types.length > 1)
     <label v-if="hasCities" class="flex flex-col gap-1">
       <span class="text-xs font-medium text-muted">{{ t('rates.city_label') }}</span>
       <select
-        class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+        class="field"
         :value="city"
         @change="emit('change', { city: ($event.target as HTMLSelectElement).value })"
       >
@@ -92,7 +92,7 @@ const hasOrgTypes = computed(() => props.options.organization_types.length > 1)
       <span class="text-xs font-medium text-muted">{{ t('rates.search_label') }}</span>
       <input
         type="search"
-        class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+        class="field"
         :placeholder="t('rates.search_placeholder')"
         :value="search"
         @input="emit('change', { q: ($event.target as HTMLInputElement).value })"
@@ -105,7 +105,7 @@ const hasOrgTypes = computed(() => props.options.organization_types.length > 1)
         type="number"
         inputmode="decimal"
         min="0"
-        class="w-36 rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+        class="field w-36"
         :placeholder="t('rates.amount_placeholder')"
         :value="amount"
         @input="emit('change', { amount: ($event.target as HTMLInputElement).value })"

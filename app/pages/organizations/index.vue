@@ -61,78 +61,78 @@ useFindexSeo({
 </script>
 
 <template>
-  <AppContainer class="py-10">
-    <header>
-      <h1 class="text-3xl font-bold">{{ t('organizations.heading') }}</h1>
-      <!-- The unfiltered sentence claims to describe everything Findex
-           tracks, so it cannot carry a filtered count. -->
-      <p class="mt-2 max-w-[65ch] text-base text-muted">
-        {{ meta.type || meta.query
-          ? t('organizations.subheading_filtered', { count: pagination.total })
-          : t('organizations.subheading', { count: pagination.total }) }}
-      </p>
-    </header>
+  <div>
+    <!-- The unfiltered sentence claims to describe everything Findex tracks,
+         so it cannot carry a filtered count. -->
+    <PageHero
+      :title="t('organizations.heading')"
+      :subtitle="meta.type || meta.query
+        ? t('organizations.subheading_filtered', { count: pagination.total })
+        : t('organizations.subheading', { count: pagination.total })"
+    />
 
-    <div class="mt-8 flex flex-wrap items-end gap-3">
-      <label class="flex flex-col gap-1">
-        <span class="text-xs font-medium text-muted">{{ t('organizations.type_label') }}</span>
-        <select
-          class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
-          :value="query.type ?? ''"
-          @change="apply({ type: ($event.target as HTMLSelectElement).value })"
-        >
-          <option value="">{{ t('organizations.type_all') }}</option>
-          <option v-for="type in meta.available_types" :key="type" :value="type">
-            {{ t(`organizations.types.${type}`) }}
-          </option>
-        </select>
-      </label>
+    <AppContainer class="pt-10 pb-16">
+      <div class="flex flex-wrap items-end gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="text-xs font-medium text-muted">{{ t('organizations.type_label') }}</span>
+          <select
+            class="field"
+            :value="query.type ?? ''"
+            @change="apply({ type: ($event.target as HTMLSelectElement).value })"
+          >
+            <option value="">{{ t('organizations.type_all') }}</option>
+            <option v-for="type in meta.available_types" :key="type" :value="type">
+              {{ t(`organizations.types.${type}`) }}
+            </option>
+          </select>
+        </label>
 
-      <label class="flex flex-col gap-1">
-        <span class="text-xs font-medium text-muted">{{ t('organizations.search_label') }}</span>
-        <input
-          type="search"
-          class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
-          :placeholder="t('organizations.search_placeholder')"
-          :value="query.q ?? ''"
-          @input="apply({ q: ($event.target as HTMLInputElement).value })"
-        >
-      </label>
-    </div>
+        <label class="flex flex-col gap-1">
+          <span class="text-xs font-medium text-muted">{{ t('organizations.search_label') }}</span>
+          <input
+            type="search"
+            class="field"
+            :placeholder="t('organizations.search_placeholder')"
+            :value="query.q ?? ''"
+            @input="apply({ q: ($event.target as HTMLInputElement).value })"
+          >
+        </label>
+      </div>
 
-    <div v-if="data!.data.length > 0" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <OrganizationCard
-        v-for="organization in data!.data"
-        :key="organization.slug"
-        :organization="organization"
-      />
-    </div>
+      <div v-if="data!.data.length > 0" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <OrganizationCard
+          v-for="organization in data!.data"
+          :key="organization.slug"
+          :organization="organization"
+        />
+      </div>
 
-    <AppCard v-else class="mt-8 text-center">
-      <p class="text-base text-muted">{{ t('organizations.empty') }}</p>
-      <AppButton class="mt-4" variant="secondary" size="sm" @click="apply({ type: undefined, q: undefined })">
-        {{ t('organizations.reset') }}
-      </AppButton>
-    </AppCard>
+      <AppCard v-else class="mt-8 text-center">
+        <p class="text-base text-muted">{{ t('organizations.empty') }}</p>
+        <AppButton class="mt-4" variant="secondary" size="sm" @click="apply({ type: undefined, q: undefined })">
+          {{ t('organizations.reset') }}
+        </AppButton>
+      </AppCard>
 
-    <nav
-      v-if="pagination.last_page > 1"
-      class="mt-8 flex items-center justify-between"
-      :aria-label="t('organizations.pagination_label')"
-    >
-      <AppButton
-        variant="secondary" size="sm" :disabled="pagination.page <= 1"
-        @click="apply({ page: String(pagination.page - 1) })"
-      >{{ t('rates.pagination_previous') }}</AppButton>
+      <nav
+        v-if="pagination.last_page > 1"
+        class="mt-8 flex items-center justify-between"
+        :aria-label="t('organizations.pagination_label')"
+      >
+        <AppButton
+          variant="secondary" size="sm" :disabled="pagination.page <= 1"
+          @click="apply({ page: String(pagination.page - 1) })"
+        >{{ t('rates.pagination_previous') }}</AppButton>
 
-      <span class="text-sm text-muted">
-        {{ t('rates.pagination_position', { page: pagination.page, of: pagination.last_page }) }}
-      </span>
+        <span class="text-sm text-muted">
+          {{ t('rates.pagination_position', { page: pagination.page, of: pagination.last_page }) }}
+        </span>
 
-      <AppButton
-        variant="secondary" size="sm" :disabled="pagination.page >= pagination.last_page"
-        @click="apply({ page: String(pagination.page + 1) })"
-      >{{ t('rates.pagination_next') }}</AppButton>
-    </nav>
-  </AppContainer>
+        <AppButton
+          variant="secondary" size="sm" :disabled="pagination.page >= pagination.last_page"
+          @click="apply({ page: String(pagination.page + 1) })"
+        >{{ t('rates.pagination_next') }}</AppButton>
+      </nav>
+    </AppContainer>
+  </div>
 </template>

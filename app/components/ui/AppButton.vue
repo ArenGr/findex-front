@@ -1,4 +1,12 @@
 <script setup lang="ts">
+/**
+ * The site's button.
+ *
+ * Styling lives in the `btn` utilities rather than here, so this and any
+ * plain `<button class="btn btn-primary">` in a template are the same button.
+ * That was the point of those utilities in the old application: before them
+ * there were three paddings and five radii in circulation.
+ */
 withDefaults(defineProps<{
   variant?: 'primary' | 'secondary' | 'ghost'
   size?: 'sm' | 'md'
@@ -15,14 +23,13 @@ withDefaults(defineProps<{
   <component
     :is="as"
     :disabled="disabled || undefined"
-    class="inline-flex items-center justify-center rounded-card font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+    class="btn"
     :class="[
-      size === 'sm' ? 'px-3 py-1.5 text-sm' : 'px-5 py-2.5 text-base',
-      {
-        'bg-primary text-white hover:bg-primary-dark': variant === 'primary',
-        'border border-border-subtle bg-surface text-ink hover:bg-surface-container-low': variant === 'secondary',
-        'text-muted hover:bg-surface-container-low hover:text-ink': variant === 'ghost',
-      },
+      variant === 'primary' && 'btn-primary',
+      variant === 'secondary' && 'btn-secondary',
+      variant === 'ghost' && 'btn-ghost',
+      // A smaller button is the same button, tightened - not a different one.
+      size === 'sm' && variant !== 'ghost' && 'min-h-9 px-4 text-[0.8125rem]',
     ]"
   >
     <slot />

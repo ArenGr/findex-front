@@ -45,7 +45,7 @@ const years = computed(() => Math.round(props.scenario.term_months / 12))
           inputmode="numeric"
           min="100000"
           step="100000"
-          class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+          class="field"
           :value="scenario.amount"
           @change="emit('change', { amount: Number(($event.target as HTMLInputElement).value) })"
         >
@@ -85,7 +85,7 @@ const years = computed(() => Math.round(props.scenario.term_months / 12))
         <label v-if="currencies.length > 1" class="flex flex-col gap-1">
           <span class="text-sm font-medium text-muted">{{ t('rates.currency_label') }}</span>
           <select
-            class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+            class="field"
             :value="scenario.currency"
             @change="emit('change', { currency: ($event.target as HTMLSelectElement).value })"
           >
@@ -96,7 +96,7 @@ const years = computed(() => Math.round(props.scenario.term_months / 12))
         <label v-if="categories.length > 1" class="flex flex-col gap-1">
           <span class="text-sm font-medium text-muted">{{ t('mortgages.category_label') }}</span>
           <select
-            class="rounded-card border border-border-subtle bg-surface px-3 py-2 text-sm"
+            class="field"
             :value="scenario.category"
             @change="emit('change', { category: ($event.target as HTMLSelectElement).value })"
           >
