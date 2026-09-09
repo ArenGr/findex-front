@@ -112,6 +112,8 @@ export interface OrganizationDirectory {
   meta: {
     type: OrganizationType | null
     query: string | null
+    /** Whether the listing was limited to organizations somebody has reviewed. */
+    rated: boolean
     available_types: OrganizationType[]
   }
   pagination: Pagination

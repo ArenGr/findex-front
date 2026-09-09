@@ -1,12 +1,37 @@
 <script setup lang="ts">
-import type { ArticleList, RateHighlights } from '~/types/api'
+import type { ArticleList, OrganizationDirectory, RateHighlights } from '~/types/api'
 
 const { t, locale } = useI18n()
-const localePath = useLocalePath()
 
 const { data: highlights } = await useApiData<RateHighlights>(
   'rate-highlights',
   '/rates/highlights',
+)
+
+/**
+ * The four best-reviewed organizations, and the counts the trust band quotes.
+ *
+ * `rated=1` is what makes this a ranking rather than the first four rows of
+ * the directory: without it an unreviewed organization with a null rating
+ * sorts in among the reviewed ones.
+ */
+const { data: topRated } = await useApiData<OrganizationDirectory>(
+  'home-top-rated',
+  '/organizations',
+  () => ({ rated: 1, per_page: 4 }),
+)
+
+// The directory's own total, so the figure in the trust band cannot drift from
+// what the directory actually lists.
+const { data: directory } = await useApiData<OrganizationDirectory>(
+  'home-directory-total',
+  '/organizations',
+  () => ({ per_page: 1 }),
+)
+
+const { data: currencies } = await useApiData<{ data: unknown[] }>(
+  'currencies',
+  '/currencies',
 )
 
 // Four of the most recent articles in the reader's own language. An article is
@@ -40,27 +65,22 @@ useJsonLd({
 
 <template>
   <div>
-    <section class="border-b border-border-subtle bg-surface-alt py-16">
-      <AppContainer>
-        <h1 class="max-w-[20ch] font-heading text-3xl font-bold lg:text-4xl">
-          {{ t('home.heading') }}
-        </h1>
-        <p class="mt-4 max-w-[60ch] text-lg text-muted">{{ t('home.subheading') }}</p>
+    <HeroCarousel />
 
-        <div class="mt-8 flex flex-wrap gap-3">
-          <AppButton :as="'a'" :href="localePath('/rates')">{{ t('home.cta_rates') }}</AppButton>
-          <AppButton variant="secondary" :as="'a'" :href="localePath('/organizations')">
-            {{ t('home.cta_organizations') }}
-          </AppButton>
-        </div>
-      </AppContainer>
-    </section>
+    <ServicesGrid />
 
     <RatesHighlight
       v-if="highlights"
       :highlights="highlights.data"
       :intent="highlights.meta.intent"
     />
+
+    <TrustSection
+      :organizations="directory?.pagination.total ?? 0"
+      :currencies="currencies?.data.length ?? 0"
+    />
+
+    <TopRatedOrganizations :organizations="topRated?.data ?? []" />
 
     <NewsSection :articles="news?.data ?? []" />
   </div>

@@ -15,8 +15,8 @@ const localePath = useLocalePath()
 </script>
 
 <template>
-  <section v-if="articles.length > 0" class="border-t border-border-subtle py-16">
-    <AppContainer>
+  <section v-if="articles.length > 0" class="site-container py-16">
+    <div>
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 class="font-heading text-2xl font-bold lg:text-3xl">{{ t('articles.news_heading') }}</h2>
@@ -31,6 +31,6 @@ const localePath = useLocalePath()
       <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <ArticleCard v-for="article in articles" :key="article.slug" :article="article" />
       </div>
-    </AppContainer>
+    </div>
   </section>
 </template>

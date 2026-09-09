@@ -45,8 +45,8 @@ const leadColumn = computed(() => (props.intent === 'sell' ? 'buy_rate' : 'sell_
 </script>
 
 <template>
-  <section v-if="highlights.length > 0" id="rates" class="scroll-mt-24 py-16">
-    <AppContainer>
+  <section v-if="highlights.length > 0" id="rates" class="site-container scroll-mt-24 py-16">
+    <div>
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 class="font-heading text-2xl font-bold lg:text-3xl">{{ t('rates.heading') }}</h2>
@@ -62,7 +62,7 @@ const leadColumn = computed(() => (props.intent === 'sell' ? 'buy_rate' : 'sell_
       </div>
 
       <!-- Currency tabs -->
-      <div class="mt-8 flex gap-1 overflow-x-auto border-b border-border-subtle" role="tablist">
+      <div class="mt-8 flex gap-1 overflow-x-auto border-b border-placeholder" role="tablist">
         <button
           v-for="entry in highlights"
           :key="entry.currency.code"
@@ -79,7 +79,7 @@ const leadColumn = computed(() => (props.intent === 'sell' ? 'buy_rate' : 'sell_
         </button>
       </div>
 
-      <div v-if="active" class="border border-t-0 border-border-subtle">
+      <div v-if="active" class="border border-t-0 border-placeholder">
         <!-- Transaction type sub-tabs -->
         <div class="flex flex-wrap gap-2 px-6 py-4" role="tablist">
           <button
@@ -91,7 +91,7 @@ const leadColumn = computed(() => (props.intent === 'sell' ? 'buy_rate' : 'sell_
             class="rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
             :class="type === rateType
               ? 'bg-ink text-white'
-              : 'bg-surface-container text-muted hover:text-ink'"
+              : 'bg-placeholder/40 text-muted hover:text-ink'"
             @click="rateType = type"
           >
             {{ t(`rates.rate_type.${type}`) }}
@@ -104,7 +104,7 @@ const leadColumn = computed(() => (props.intent === 'sell' ? 'buy_rate' : 'sell_
               {{ t('rates.highlight_caption', { code: active.currency.code }) }}
             </caption>
             <thead>
-              <tr class="border-y border-border-subtle bg-surface-container-low">
+              <tr class="border-y border-placeholder bg-placeholder/20">
                 <th scope="col" class="px-6 py-3 text-sm font-medium text-muted">
                   {{ t('rates.organization') }}
                 </th>
@@ -123,7 +123,7 @@ const leadColumn = computed(() => (props.intent === 'sell' ? 'buy_rate' : 'sell_
               <tr
                 v-for="rate in rows"
                 :key="rate.organization.slug"
-                class="border-b border-border-subtle last:border-0"
+                class="border-b border-placeholder last:border-0"
               >
                 <th scope="row" class="px-6 py-3 text-base font-normal">
                   <NuxtLink
@@ -156,6 +156,6 @@ const leadColumn = computed(() => (props.intent === 'sell' ? 'buy_rate' : 'sell_
           </table>
         </div>
       </div>
-    </AppContainer>
+    </div>
   </section>
 </template>

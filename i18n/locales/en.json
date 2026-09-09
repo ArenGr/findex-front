@@ -142,10 +142,24 @@
   "home": {
     "title": "Findex — compare exchange rates, banks and insurance in Armenia",
     "description": "Compare currency exchange rates across every bank and exchange office in Armenia, updated daily. Plus mortgages, insurance and travel quotes.",
-    "heading": "Find the best rate before you exchange",
-    "subheading": "Today's rates from every bank and exchange office in Armenia, in one place.",
-    "cta_rates": "See all rates",
-    "cta_organizations": "Browse organizations"
+    "services": {
+      "eyebrow": "Compare Smarter",
+      "heading": "Everything You Need to Compare, In One Place",
+      "subtitle": "Compare currency exchange rates, bank cards, insurance and travel packages from Armenia's top providers — all in one place.",
+      "credit_card": "Credit Card",
+      "credit_card_description": "Find the best card offers from top banks",
+      "currency_exchange": "Currency Exchange",
+      "currency_exchange_description": "Compare live rates from banks and exchange offices",
+      "insurance": "Insurance",
+      "insurance_description": "Compare auto, health and travel insurance plans",
+      "travel": "Travel",
+      "travel_description": "Get travel package quotes from trusted agencies"
+    },
+    "trust": {
+      "eyebrow": "Trusted Platform",
+      "heading_prefix": "Why people trust",
+      "body": "Findex is an independent Armenian platform for comparing bank cards, currency rates, mortgage offers, insurance and travel packages, created to save you from having to check the website of each service provider separately."
+    }
   },
   "organizations": {
     "heading": "Organizations",
@@ -203,7 +217,10 @@
     "compare_need_two": "Pick at least two organizations to compare them side by side.",
     "compare_now": "Compare ({count})",
     "compare_missing": "We could not find: {slugs}. They may no longer be listed.",
-    "compare_note": "Cash rates only, so the columns are comparing the same thing. Rates change during the day - the one you are given at the counter is the one that counts."
+    "compare_note": "Cash rates only, so the columns are comparing the same thing. Rates change during the day - the one you are given at the counter is the one that counts.",
+    "top_rated_heading": "Top Rated",
+    "top_rated_subtitle": "See what customers say about banks and organizations, and leave your own review.",
+    "view_all": "View All Organizations"
   },
   "categories": {
     "banks": {
@@ -940,5 +957,42 @@
         }
       }
     }
+  },
+  "hero": {
+    "go_to_slide": "Go to slide {n}",
+    "slides": [
+      {
+        "badge": "Bank Offers",
+        "heading": "Bank Offers, Better Rates",
+        "paragraph": "Compare mortgage rates, loan terms and savings offers from Armenia's banks side by side, and find the one that fits your goals.",
+        "cta": "See Bank Offers",
+        "alt": "Woman holding a bank card"
+      },
+      {
+        "badge": "Live Rates",
+        "heading": "Best Exchange Rates Today",
+        "paragraph": "See which bank offers the best buy and sell rate for your currency, kept current automatically.",
+        "cta": "Check Today's Rates",
+        "alt": "Smiling man in a blue shirt"
+      },
+      {
+        "badge": "Auto Insurance",
+        "heading": "Compare Auto Insurance Quotes Instantly",
+        "paragraph": "Enter your plate number once, and get real quotes from our partner insurers in seconds - no phone calls, no waiting.",
+        "cta": "Get Insurance Quotes",
+        "alt": "Woman holding a phone and a bank card"
+      },
+      {
+        "badge": "Travel Quotes",
+        "heading": "Compare Travel Package Quotes",
+        "paragraph": "Tell us your trip once, and we'll get quotes from partner travel agencies - compare hotels, flights and prices side by side.",
+        "cta": "Get Travel Quotes",
+        "alt": "Portrait of a man"
+      }
+    ]
+  },
+  "common": {
+    "learn_more": "Learn More",
+    "compare_banks": "Compare With Banks"
   }
 }
