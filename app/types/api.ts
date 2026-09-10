@@ -663,3 +663,13 @@ export interface ApiError {
   errors?: Record<string, string[]>
   context?: Record<string, unknown>
 }
+
+export interface AuthUser {
+  name: string
+  email: string
+  role: 'ADMIN' | 'ORGANIZATION' | 'CUSTOMER' | 'WRITER'
+  locale: string | null
+  avatar_url: string | null
+  initials: string
+  email_verified: boolean
+}

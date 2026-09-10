@@ -68,11 +68,21 @@ const current = computed(() => LOCALES.find(l => l.code === locale.value) ?? LOC
 
 const bankingMenu = ref<HTMLElement | null>(null)
 const languageMenu = ref<HTMLElement | null>(null)
+const accountMenu = ref<HTMLElement | null>(null)
 const bankingOpen = ref(false)
 const languageOpen = ref(false)
+const accountOpen = ref(false)
 
 useClickOutside(bankingMenu, () => (bankingOpen.value = false))
 useClickOutside(languageMenu, () => (languageOpen.value = false))
+useClickOutside(accountMenu, () => (accountOpen.value = false))
+
+const { user, isSignedIn, logout } = useAuth()
+
+async function signOut() {
+  await logout()
+  await navigateTo(localePath('/'))
+}
 const mobileOpen = ref(false)
 const mobileBankingOpen = ref(false)
 
@@ -80,6 +90,7 @@ const mobileBankingOpen = ref(false)
 watch(() => route.fullPath, () => {
   bankingOpen.value = false
   languageOpen.value = false
+  accountOpen.value = false
   mobileOpen.value = false
 })
 </script>
@@ -180,6 +191,45 @@ watch(() => route.fullPath, () => {
           </div>
         </div>
 
+        <div v-if="isSignedIn" ref="accountMenu" class="relative hidden sm:block">
+          <button
+            type="button"
+            class="flex items-center gap-2 text-sm text-ink hover:text-primary"
+            :aria-expanded="accountOpen"
+            @click="accountOpen = !accountOpen"
+          >
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
+              {{ user?.initials }}
+            </span>
+            <span class="max-w-32 truncate">{{ user?.name }}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 8" class="h-2 w-3 fill-none stroke-current transition-transform" :class="accountOpen && 'rotate-180'">
+              <path d="M1 1.5 6 6.5 11 1.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div
+            v-show="accountOpen"
+            class="absolute top-full right-0 z-20 mt-3 w-48 rounded-md border border-placeholder bg-white py-2 shadow-lg"
+          >
+            <button
+              type="button"
+              class="block w-full px-4 py-2 text-left text-sm text-body-text hover:bg-primary/5 hover:text-primary"
+              @click="signOut"
+            >
+              {{ t('auth.sign_out') }}
+            </button>
+          </div>
+        </div>
+
+        <template v-else>
+          <NuxtLink :to="localePath('/login')" class="hidden text-sm text-ink hover:text-primary sm:block">
+            {{ t('auth.login_button') }}
+          </NuxtLink>
+          <NuxtLink :to="localePath('/register')" class="btn btn-secondary hidden sm:inline-flex">
+            {{ t('auth.register_button') }}
+          </NuxtLink>
+        </template>
+
         <button
           type="button"
           class="text-ink lg:hidden"
@@ -268,6 +318,22 @@ watch(() => route.fullPath, () => {
               </div>
             </div>
           </template>
+
+          <div class="mt-3 flex flex-wrap items-center gap-4 border-t border-placeholder pt-4">
+            <template v-if="isSignedIn">
+              <span class="inline-flex items-center gap-2 text-ink">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
+                  {{ user?.initials }}
+                </span>
+                {{ user?.name }}
+              </span>
+              <button type="button" class="btn btn-secondary" @click="signOut">{{ t('auth.sign_out') }}</button>
+            </template>
+            <template v-else>
+              <NuxtLink :to="localePath('/login')" class="text-ink hover:text-primary">{{ t('auth.login_button') }}</NuxtLink>
+              <NuxtLink :to="localePath('/register')" class="btn btn-secondary">{{ t('auth.register_button') }}</NuxtLink>
+            </template>
+          </div>
 
           <div class="mt-3 flex items-center gap-2 border-t border-placeholder pt-4">
             <NuxtLink

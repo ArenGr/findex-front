@@ -67,6 +67,9 @@ export default defineNuxtConfig({
     // Anything scoped to one person is never cached and never indexed.
     '/**/alerts/**': { robots: false },
     '/**/account/**': { robots: false },
+    '/**/login': { robots: false },
+    '/**/register': { robots: false },
+    '/**/verify-email': { robots: false },
   },
 
   i18n: {

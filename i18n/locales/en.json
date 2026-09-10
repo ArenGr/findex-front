@@ -994,5 +994,33 @@
   "common": {
     "learn_more": "Learn More",
     "compare_banks": "Compare With Banks"
+  },
+  "auth": {
+    "failed": "These credentials do not match our records.",
+    "login_title": "Log In",
+    "register_title": "Sign Up",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "confirm_password": "Confirm Password",
+    "remember_me": "Remember me",
+    "login_button": "Log In",
+    "register_button": "Sign Up",
+    "no_account": "Don't have an account?",
+    "have_account": "Already have an account?",
+    "or_divider": "or",
+    "verify_email": {
+      "banner": "Please confirm your email address - some actions are unavailable until you do.",
+      "resend_button": "Resend verification email",
+      "link_sent": "We've sent a new verification link to your email.",
+      "verified_confirmation": "Your email is now verified. Thanks!"
+    },
+    "sign_out": "Sign out",
+    "my_account": "My account",
+    "verifying": "Confirming your email address…",
+    "verify_failed": "This confirmation link is not valid or has expired.",
+    "verify_resend": "Send a new link",
+    "registered_heading": "Check your email",
+    "registered_body": "We sent a confirmation link to {email}. Open it to finish setting up your account."
   }
 }

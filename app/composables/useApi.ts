@@ -67,6 +67,9 @@ export function useApi() {
     ? config.apiBaseUrl || config.public.apiBaseUrl
     : config.public.apiBaseUrl
 
+  /** The Sanctum CSRF endpoint sits at the API host root, outside /api/v1. */
+  const csrfUrl = baseURL.replace(/\/api\/v\d+\/?$/, '') + '/sanctum/csrf-cookie'
+
   const client = $fetch.create({
     baseURL,
     // Sanctum's cookie mode: the session cookie has to travel, and the API
@@ -87,6 +90,20 @@ export function useApi() {
         const cookie = useRequestHeaders(['cookie']).cookie
         if (cookie) {
           options.headers.set('cookie', cookie)
+        }
+
+        // Sanctum only honours a session cookie on a request it recognises as
+        // coming from the frontend, and it reads Origin to decide. A
+        // server-side fetch sends none, so an authenticated page rendered
+        // logged-out until this was set.
+        options.headers.set('Origin', config.public.siteUrl)
+      }
+
+      // Sanctum's cookie mode wants the XSRF cookie echoed as a header.
+      if (import.meta.client) {
+        const xsrf = useCookie('XSRF-TOKEN').value
+        if (xsrf) {
+          options.headers.set('X-XSRF-TOKEN', xsrf)
         }
       }
     },
@@ -116,6 +133,18 @@ export function useApi() {
     },
 
     async post<T>(path: string, body?: Record<string, unknown>): Promise<T> {
+      return client<T>(path, { method: 'POST', body })
+    },
+
+    /**
+     * A POST that carries a session. Fetches the CSRF cookie first if this
+     * browser has not got one yet.
+     */
+    async postWithSession<T>(path: string, body?: Record<string, unknown>): Promise<T> {
+      if (import.meta.client && !useCookie('XSRF-TOKEN').value) {
+        await $fetch(csrfUrl, { credentials: 'include' })
+      }
+
       return client<T>(path, { method: 'POST', body })
     },
   }
