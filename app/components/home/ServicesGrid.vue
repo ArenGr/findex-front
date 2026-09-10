@@ -1,14 +1,8 @@
 <script setup lang="ts">
 /**
- * The four things Findex compares, ported from the old application's
- * services-grid blade component.
- *
- * Cards stay white; the tinted icon backdrop is enough to read as distinct per
- * category without turning the section into a rainbow. Below sm this is a
- * native CSS scroll-snap carousel - one card per swipe, with touch and
- * momentum scrolling free from the browser - rather than a cramped two-column
- * grid; at sm and up it is the plain grid.
- */
+  * The four things Findex compares. Scroll-snap carousel below sm, plain grid
+  * above. Cards stay white - only the icon backdrop is tinted.
+  */
 const { t } = useI18n()
 const localePath = useLocalePath()
 
@@ -58,17 +52,8 @@ function onScroll(event: Event) {
             :class="service.border"
           >
             <span class="flex h-32 w-44 items-center justify-center rounded-2xl" :class="service.tint">
-              <!--
-                Deliberately not loading="lazy". This is the first section under
-                the hero, so on most screens these four are at or just past the
-                fold, and a lazy image is invisible to the preload scanner - the
-                browser only discovers it after parsing, styling and laying out.
-                That is why they used to blink in one after another while
-                everything around them was already painted. They are ~12 KB each.
-
-                fetchpriority="low" is the other half: eager, so the scanner
-                sees them, but never ahead of the hero photo above them.
-              -->
+              <!-- Not lazy: these sit at the fold and a lazy image is invisible
+                   to the preload scanner. Low priority so the hero still wins. -->
               <img
                 :src="service.image"
                 alt=""
@@ -92,7 +77,7 @@ function onScroll(event: Event) {
           </NuxtLink>
         </div>
 
-        <!-- Swipe position, mobile only: the grid above needs no page indicator. -->
+        <!-- Swipe position, mobile only. -->
         <div class="mt-4 flex items-center justify-center gap-2 sm:hidden">
           <button
             v-for="(service, index) in services"

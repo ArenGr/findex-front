@@ -7,18 +7,9 @@
  * The Findex design system.
  */
 @theme {
-    /*
-     * The three brand faces, from the Findex style guide: FreeSans for
-     * English/Armenian body and UI text, Montserrat for headings, Allerta
-     * Stencil for the logo wordmark and nothing else.
-     *
-     * Each real face is followed by its metric-matched fallback from
-     * fonts-fallbacks.css, which renders from a font the visitor already has,
-     * resized and re-baselined to occupy exactly the space the real face
-     * would. Without them the generic families below take over and the text
-     * visibly resizes when the real one lands - or never stops being wrong,
-     * since FreeSans is font-display: optional.
-     */
+    /* FreeSans for text, Montserrat for headings, Allerta Stencil for the
+       wordmark. Each is followed by its metric-matched fallback so late-loading
+       text does not resize. */
     --font-sans:
         "FreeSans", "FreeSans fallback", ui-sans-serif, system-ui, sans-serif,
         "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
@@ -41,24 +32,18 @@
      */
     --color-accent-red: #ba1a1a;
 
-    /* Hero carousel per-slide accents, and the nav glyph hues that borrow
-       from them. From the documented brand palette (the old application's
-       /style-guide page). */
+    /* Hero slide accents, also used by the nav glyphs. */
     --color-slide-green: #607e34;
     --color-slide-blue: #87b8f5;
     --color-slide-yellow: #f8d97e;
     --color-slide-pink: #feb2b9;
     --color-slide-purple: #dcb0e9;
 
-    /* Solid equivalent of slide-green at 20% over white. The hero badge's
-       rotated "tail" square and the pill it sits behind share one colour
-       class, and two translucent layers of the same colour do not compound to
-       themselves - the overlap showed as a visibly darker sliver. This is that
-       wash, pre-mixed to a solid colour instead. */
+    /* slide-green at 20% over white, pre-mixed: two translucent layers of the
+       same colour overlap into a darker sliver. */
     --color-slide-green-pastel: #dfe5d6;
 
-    /* Services-grid category colours - soft rather than saturated, so they fit
-       the khaki-and-yellow brand without turning the homepage into a rainbow. */
+    /* Services-grid tints - soft, so the homepage is not a rainbow. */
     --color-currency-tint: #eaf3ff;
     --color-currency-line: #c7ddf7;
     --color-cards-tint: #ecf7ef;
@@ -298,24 +283,15 @@
         @apply outline-2 outline-offset-2 outline-primary;
     }
 
-    /*
-     * iOS Safari zooms the whole page in when a focused form field's
-     * font-size is below 16px - deliberate "make this readable" behaviour,
-     * but it feels broken to someone who did not ask to zoom. Every field in
-     * this app is text-sm for visual consistency with the rest of the UI, so
-     * this targets only the mobile width where the zoom actually fires rather
-     * than bumping the size (and disrupting the design) everywhere.
-     */
+    /* iOS Safari zooms in on a focused field under 16px. Only at mobile
+       widths, so the design keeps text-sm everywhere else. */
     @media (width < 40rem) {
         input, select, textarea {
             font-size: 16px;
         }
     }
 
-    /*
-     * WebKit shows a grey tap-flash on any tappable element by default, which
-     * looks inconsistent against this app's own hover and active states.
-     */
+    /* WebKit's grey tap-flash fights this app's own active states. */
     a, button {
         -webkit-tap-highlight-color: transparent;
     }

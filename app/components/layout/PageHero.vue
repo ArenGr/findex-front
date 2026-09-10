@@ -1,16 +1,5 @@
 <script setup lang="ts">
-/**
- * Every main page opens with this band, ported from the old application's
- * page-hero.blade.php: a full-width tint, its content in the site's column,
- * and a rule underneath where the page proper begins.
- *
- * One background for all of them - bg-primary/5 - rather than a tint per
- * section. A page's identity comes from its illustration and its content, not
- * from the shade behind them.
- *
- * No overflow-hidden: it clipped anything that opens downward out of the hero,
- * and the "?" popovers beside the rates CTAs lost most of their text to it.
- */
+/** The tinted band every main page opens with. No overflow-hidden: it clips popovers. */
 defineProps<{ title: string, subtitle?: string | null }>()
 
 const slots = useSlots()
@@ -41,20 +30,13 @@ const slots = useSlots()
           {{ subtitle }}
         </p>
 
-        <!--
-          Whatever the page puts under the subtitle: CTAs, reassurance chips, a
-          back link. Spaced once here so every hero's rhythm matches regardless
-          of what fills it.
-        -->
+        <!-- CTAs, chips, a back link - spaced once so every hero matches. -->
         <div v-if="slots.default" class="mt-7">
           <slot />
         </div>
       </div>
 
-      <!--
-        One box for every page's artwork, so the illustrations carry the same
-        visual weight and sit on the same baseline.
-      -->
+      <!-- One box for every page's artwork, so they share a baseline. -->
       <div
         v-if="slots.illustration"
         class="hidden h-[230px] items-center justify-end lg:flex [&>*]:h-full [&>*]:w-full [&_img]:h-full [&_img]:w-full [&_img]:object-contain [&_img]:object-right"
@@ -63,11 +45,7 @@ const slots = useSlots()
       </div>
     </div>
 
-    <!--
-      Progress for the multi-step flows. It sits inside the hero, on the tint,
-      under a hairline - so "what this page is" and "where you are in it" read
-      as one block rather than a white card floating between hero and form.
-    -->
+    <!-- Step progress, inside the hero so it reads as one block with it. -->
     <div v-if="slots.steps" class="site-container">
       <div class="border-t border-primary/15 py-6">
         <slot name="steps" />

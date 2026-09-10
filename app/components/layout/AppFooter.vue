@@ -1,11 +1,5 @@
 <script setup lang="ts">
-/**
- * The site footer, ported from the old application's site-footer.blade.php.
- *
- * The four columns are the only route to several pages: rate history, the
- * comparison tool and the company pages exist with nothing else linking to
- * them, so a visitor would otherwise never arrive.
- */
+/** The only route to rate history, compare and the company pages. */
 const { t } = useI18n()
 const localePath = useLocalePath()
 const year = new Date().getFullYear()
@@ -68,12 +62,8 @@ const socials = ['X', 'YouTube', 'Instagram', 'TikTok']
           </a>
         </div>
 
-        <!--
-          min-w-0 and break-words together: a grid track defaults to
-          minmax(auto, 1fr), so a single unbreakable word - "Политика
-          конфиденциальности" at 320px - widens its track and pushes the whole
-          page sideways rather than wrapping.
-        -->
+        <!-- min-w-0 + break-words: one long word otherwise widens its track
+             and pushes the page sideways. -->
         <div v-for="column in columns" :key="column.title" class="min-w-0">
           <p class="text-xs font-semibold tracking-wider break-words text-subtle uppercase">
             {{ column.title }}

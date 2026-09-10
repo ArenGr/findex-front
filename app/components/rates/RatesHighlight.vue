@@ -3,17 +3,9 @@ import type { CurrencyHighlight, RateIntent, RateType } from '~/types/api'
 import { formatRate, relativeTime } from '~/utils/format'
 
 /**
- * The home page's rates teaser.
- *
- * Two levels of tab - currency, then transaction type - over a short list of
- * organizations. Both tab sets are built from what the API actually returned,
- * so a type with no rows is never offered.
- *
- * Client-side tab state rather than URL state, unlike the board: this is a
- * section of a larger page, and putting it in the URL would mean the home
- * page had a canonical per currency for content that is a teaser either way.
- * The initial tab is chosen on the server, so the first paint has real rows.
- */
+  * The rates teaser: currency tabs, then type. Tab state stays client-side so
+  * the home page keeps one canonical; the first tab is picked on the server.
+  */
 const props = defineProps<{
   highlights: CurrencyHighlight[]
   intent: RateIntent
@@ -30,8 +22,7 @@ const active = computed(
 
 const rateType = ref<RateType>(active.value?.rate_types[0] ?? 'cash')
 
-// Switching currency can land on a type this one does not publish - coverage
-// is uneven, and KZT is cash-only. Fall back rather than showing nothing.
+// Coverage is uneven, so fall back rather than showing nothing.
 watch(active, (next) => {
   if (next && !next.rate_types.includes(rateType.value)) {
     rateType.value = next.rate_types[0]!

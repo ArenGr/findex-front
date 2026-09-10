@@ -2,28 +2,15 @@
 import type { BankCategory } from '~/types/api'
 
 /**
- * The site header, ported from the old application's site-header.blade.php.
- *
- * Five entries, not a flat list of every page: Rates, Banking, Insurance,
- * Travel, About. Banking is the only dropdown - each of the others has exactly
- * one real destination, and a dropdown with a single item is a click with
- * nothing behind it. Organizations, Exchange, Articles and the bank directory
- * stay reachable by URL and from the footer, just not from this menu, which is
- * the thing that has to stay readable at 1024px.
- *
- * The account and Telegram controls the old header carries are absent until
- * accounts are migrated; there is nothing to link them to yet.
- */
+  * Five nav entries, Banking the only dropdown. Everything else reaches its
+  * pages from the footer. Account controls wait on accounts being migrated.
+  */
 const { locale, t } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
 const localePath = useLocalePath()
 const route = useRoute()
 
-/**
- * Bank products, filtered to the categories the API reports as enabled. A
- * disabled category is absent here and 404s its own page, so the menu never
- * links somewhere the visitor cannot go.
- */
+/** A disabled category 404s its own page, so it must not appear here. */
 const { data: categories } = await useApiData<{ data: BankCategory[] }>(
   'bank-categories',
   '/banks/categories',
@@ -31,8 +18,7 @@ const { data: categories } = await useApiData<{ data: BankCategory[] }>(
 
 const enabled = computed(() => new Set((categories.value?.data ?? []).map(c => c.slug)))
 
-/** Null when every product in the group is switched off, so a heading cannot
- *  survive its own contents. */
+/** Null when every product is off, so no heading outlives its contents. */
 function group(headingKey: string, slugs: string[]) {
   const items = slugs
     .filter(slug => enabled.value.has(slug))
@@ -46,10 +32,7 @@ const bankingColumns = computed(() => [
   [group('nav.banking_groups.cards', ['credit-cards']), group('nav.banking_groups.saving', ['banking', 'investing'])],
 ].map(column => column.filter(section => section !== null)).filter(column => column.length > 0))
 
-/**
- * A nav entry is active when the current path starts with its prefix, so one
- * entry owns a whole family of routes without listing every one.
- */
+/** One entry owns a whole family of routes. */
 function isActive(prefix: string) {
   const path = route.path.replace(/^\/[a-z]{2}(?=\/|$)/, '') || '/'
 
@@ -74,11 +57,7 @@ const navItems = computed<NavItem[]>(() => [
   { label: t('nav.about'), icon: 'about', to: localePath('/about'), prefix: '/about' },
 ])
 
-/**
- * The flag alone, not the locale code. "HY"/"EN"/"RU" is not something a
- * visitor who does not read Armenian can recognise as a language switcher at
- * all; the native name is kept for screen readers.
- */
+/** The flag alone - a locale code is not recognisable as a language switcher. */
 const LOCALES = [
   { code: 'hy', flag: '🇦🇲', native: 'Հայերեն' },
   { code: 'en', flag: '🇺🇸', native: 'English' },
@@ -97,9 +76,7 @@ useClickOutside(languageMenu, () => (languageOpen.value = false))
 const mobileOpen = ref(false)
 const mobileBankingOpen = ref(false)
 
-// Every menu closes on navigation - otherwise the panel stays open over the
-// page it just took you to, since nothing unmounts on a client-side route
-// change.
+// Nothing unmounts on a client-side route change, so close menus by hand.
 watch(() => route.fullPath, () => {
   bankingOpen.value = false
   languageOpen.value = false
@@ -141,12 +118,7 @@ watch(() => route.fullPath, () => {
               </svg>
             </button>
 
-            <!--
-              One panel of headed columns, not a nested flyout. With a handful
-              of products a hover-to-open submenu is two interactions to reach
-              any leaf, and it put a second floating panel at a different
-              height overlapping the first, which just read as broken.
-            -->
+            <!-- One panel of headed columns, not a nested flyout. -->
             <div
               v-show="bankingOpen"
               class="absolute top-full left-0 z-20 mt-3 rounded-2xl border border-placeholder bg-white p-5 shadow-lg ring-1 ring-placeholder/60"
@@ -190,8 +162,7 @@ watch(() => route.fullPath, () => {
             </svg>
           </button>
 
-          <!-- Real links, not a JS-only switcher: these are the hreflang
-               alternates, and a crawler should be able to follow them. -->
+          <!-- Real links: these are the hreflang alternates. -->
           <div
             v-show="languageOpen"
             class="absolute top-full right-0 z-20 mt-3 w-14 rounded-md border border-placeholder bg-white py-2 shadow-lg"
@@ -224,14 +195,8 @@ watch(() => route.fullPath, () => {
       </div>
     </div>
 
-    <!--
-      A full-screen overlay rather than an inline expanding panel: the panel's
-      content is taller than many phone viewports, so an inline one left page
-      content peeking underneath once scrolled. It repeats the wordmark and a
-      close button rather than relying on the header's own button staying
-      visible, since the header is not sticky - opened after scrolling down,
-      the button would already be off screen while this fixed overlay stays.
-    -->
+    <!-- Full-screen: the menu is taller than many phone viewports, and the
+         header is not sticky, so it carries its own close button. -->
     <div
       v-if="mobileOpen"
       role="dialog"
@@ -283,8 +248,7 @@ watch(() => route.fullPath, () => {
                 </svg>
               </button>
 
-              <!-- Sections stacked flat, not a nested accordion: on a phone
-                   the extra tap buys nothing. -->
+              <!-- Flat, not a nested accordion - the extra tap buys nothing. -->
               <div v-show="mobileBankingOpen" class="ml-4 flex flex-col gap-4 border-l border-placeholder pl-4">
                 <template v-for="(column, index) in item.columns" :key="index">
                   <div v-for="section in column" :key="section.heading" class="flex flex-col gap-1">

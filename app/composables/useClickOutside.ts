@@ -1,14 +1,7 @@
 /**
- * Closes a menu when the next pointer press lands outside it.
- *
- * A tiny local implementation rather than a dependency: this is the only thing
- * the app needs from a utility library, and it has to be inert on the server,
- * where there is no document to listen to.
- *
- * pointerdown, not click: a click fires after the press completes, so a press
- * that starts outside the panel and finishes on it would leave the panel open,
- * and a press on a scrollbar would never close it at all.
- */
+  * Closes a menu when the next pointer press lands outside it. pointerdown,
+  * not click, so a press starting outside still closes it.
+  */
 export function useClickOutside(
   element: Ref<HTMLElement | null>,
   onOutside: () => void,

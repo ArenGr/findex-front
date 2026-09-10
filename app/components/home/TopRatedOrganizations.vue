@@ -1,15 +1,7 @@
 <script setup lang="ts">
 import type { Organization } from '~/types/api'
 
-/**
- * The home page's "top rated" list, ported from the old application's
- * top-rated-organizations blade component.
- *
- * A ranked list rather than a card grid: the rank badge - gold for first, the
- * same convention the rate board uses - is what carries the "top rated"
- * meaning, and a row layout reads that ranking at a glance without needing a
- * separate mobile treatment.
- */
+/** A ranked list, not a card grid - the rank badge is what carries the meaning. */
 defineProps<{ organizations: Organization[] }>()
 
 const { t } = useI18n()

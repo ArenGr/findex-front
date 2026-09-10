@@ -1,21 +1,15 @@
 <script setup lang="ts">
 /**
- * The home page hero, ported from the old application's hero-carousel blade
- * component. One slide per product area, each linking to that area's real page.
- *
- * Every slide is laid out from the first paint, stacked in one grid cell at
- * opacity 0 for all but the active one, so nothing resizes when the rotation
- * starts. The old version cloaked the inactive slides until Alpine booted,
- * which sized the cell to slide 1 and then jumped ~190px when it took over.
- */
+  * One slide per product area. All four are laid out from the first paint,
+  * stacked in one grid cell, so nothing resizes when the rotation starts.
+  */
 const { t } = useI18n()
 const localePath = useLocalePath()
 const slideCopy = useMessages().list('hero.slides')
 
 const slides = computed(() => [
   {
-    // Deep-linking to mortgages rather than the category hub: it is the one
-    // category with a real, working comparison behind it.
+    // Mortgages, not the hub: it is the one with a real comparison.
     to: localePath('/banks/mortgages'),
     photo: '/images/hero/slide-1.jpg',
     badge: 'bg-slide-green-pastel text-ink',
@@ -51,12 +45,7 @@ const slides = computed(() => [
 
 const active = ref(0)
 
-/**
- * Rotation is client-only and stops for anyone who has asked for less motion -
- * a hero that changes under you every six seconds is exactly what that setting
- * is about. It also stops while the tab is hidden, so returning to it does not
- * land mid-fade on a slide that scrolled past.
- */
+/** Client-only, paused on a hidden tab, off entirely for reduced motion. */
 onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     return
@@ -88,13 +77,8 @@ onMounted(() => {
             <span class="absolute -bottom-1.5 left-6 h-3 w-3 rotate-45" :class="slide.badge" />
           </span>
 
-          <!--
-            text-3xl/lg:text-4xl and no larger, so Armenian and Russian
-            headings - longer than their English equivalents - do not wrap to
-            four lines and push the CTAs off screen. break-words handles the
-            single long words ("Ավտոապահովագրության") that are wider than the
-            column even with normal wrapping.
-          -->
+          <!-- No larger: Armenian and Russian headings would wrap to four
+               lines and push the CTAs off screen. -->
           <component
             :is="index === 0 ? 'h1' : 'p'"
             class="mt-6 font-heading text-3xl leading-tight font-bold break-words text-ink lg:text-4xl"
@@ -119,9 +103,7 @@ onMounted(() => {
         </div>
 
         <div class="relative">
-          <!-- The overhang has to stay inside the column's padding or it gives
-               the document a horizontal scrollbar: the container pads 16px on
-               a phone, so a 24px pull escapes the viewport by 8px. -->
+          <!-- The overhang must stay inside the column's 16px phone padding. -->
           <div class="absolute inset-x-6 top-6 -right-3 -bottom-6 rounded-3xl sm:-right-6" :class="slide.blob" />
 
           <div class="overflow-hidden rounded-3xl shadow-xl">

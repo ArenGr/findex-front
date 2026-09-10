@@ -1,38 +1,12 @@
 /**
- * The font files the current page needs before it can paint its text
- * correctly, as <link rel="preload"> entries in the server-rendered head.
- *
- * A face the browser only discovers when it reaches the heading is fetched too
- * late for the first frame, so every h1 painted in the fallback and then
- * visibly re-rendered once Montserrat landed. FreeSans is worse than that: it
- * is font-display: optional, so a late arrival is not swapped in at all and
- * the whole page view stays in the fallback face.
- *
- * Only the scripts the current locale can actually paint are listed. The old
- * application preloaded every subset of a weight and shipped Cyrillic to
- * English readers; picking per locale is the same set of files at a third of
- * the bytes.
- */
+  * Font preloads for the current locale. A face discovered only when the
+  * browser reaches the heading is too late for the first frame.
+  */
 
-/**
- * Montserrat is preloaded at 600 and 700 - the two weights `font-heading` is
- * used at. 700 alone was not enough in the old application: `font-semibold`
- * headings are Montserrat 600 and they are everywhere.
- *
- * Armenian is deliberately absent: Montserrat has no Armenian glyphs, so
- * Armenian headings render from FreeSans instead, which is why that locale
- * preloads the Armenian FreeSans subset and no Montserrat beyond Latin.
- */
+/** The two weights font-heading is used at. */
 const MONTSERRAT_WEIGHTS = [600, 700] as const
 
-/**
- * The FreeSans script subsets a locale needs on top of Latin, per weight.
- *
- * Armenian is 400 only: public/fonts/subset has no 700 for it, because the
- * source font has no Armenian bold to subset. Preloading a file that does not
- * exist costs a 404 on every page view, which is what the old application's
- * file_exists() guard was there to prevent.
- */
+/** Script subsets on top of Latin. Armenian is 400 only - there is no bold. */
 const SCRIPTS_FOR_LOCALE: Record<string, Array<[number, string]>> = {
   hy: [[400, 'armenian']],
   ru: [[400, 'cyrillic'], [700, 'cyrillic']],

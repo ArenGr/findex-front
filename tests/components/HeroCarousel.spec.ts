@@ -2,17 +2,12 @@ import { describe, expect, it, vi } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import HeroCarousel from '~/components/home/HeroCarousel.vue'
 
-/**
- * The home page hero. Three things about it are load-bearing and none of them
- * are visible from the markup at a glance.
- */
+/** The home page hero. */
 describe('HeroCarousel', () => {
   it('lays every slide out from the first render, not just the active one', async () => {
     const c = await mountSuspended(HeroCarousel)
 
-    // The old version cloaked the inactive slides until Alpine booted, so the
-    // grid cell was sized to slide 1 and then jumped ~190px. Every slide has
-    // to be in the DOM, sized, with only its opacity differing.
+    // Every slide must be in the DOM and sized, or the cell jumps on boot.
     const images = c.findAll('img')
     expect(images).toHaveLength(4)
     expect(images.every(img => img.attributes('width') === '775')).toBe(true)
@@ -21,12 +16,7 @@ describe('HeroCarousel', () => {
     expect(slides.length).toBeGreaterThanOrEqual(4)
   })
 
-  /**
-   * The page's one h1 is the first slide's heading. The other three say the
-   * same kind of thing and would each be an h1 too if the template were
-   * written the obvious way, which is three extra top-level headings on the
-   * site's most-linked page.
-   */
+  /** Only the first slide's heading is an h1; the rest are paragraphs. */
   it('gives the page exactly one h1', async () => {
     const c = await mountSuspended(HeroCarousel)
 

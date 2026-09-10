@@ -2,13 +2,9 @@
 import type { OrganizationDirectory } from '~/types/api'
 
 /**
- * About, rebuilt to the old application's sectioned layout: a tinted hero with
- * the pillar composition beside it, then mission, values, stats, how it works
- * and a closing band - each ruled off from the last.
- *
- * The copy is read from the message files rather than listed here, so adding a
- * value or a step to the translations is enough to put it on the page.
- */
+  * Tinted hero, then mission, values, stats, how-it-works, closing band.
+  * Copy comes from the message files, so adding one puts it on the page.
+  */
 const { t } = useI18n()
 const localePath = useLocalePath()
 const messages = useMessages()
@@ -17,11 +13,7 @@ const pillarLabels = messages.values('about.hero.pillars')
 const valueEntries = messages.group('about.values', ['title'])
 const steps = messages.group('about.how_it_works.steps')
 
-/*
- * Tailwind cannot see a class name built at runtime, so the per-pillar colour
- * is applied through the theme's CSS variable directly rather than an
- * interpolated bg-{color} utility.
- */
+// Tailwind cannot see a runtime class name, so these go through the CSS var.
 const PILLAR_COLORS = ['slide-green', 'slide-blue', 'slide-yellow', 'slide-pink', 'accent-blue']
 const VALUE_COLORS = ['slide-green', 'slide-blue', 'accent-yellow']
 
@@ -33,8 +25,7 @@ const values = computed(() =>
   valueEntries.value.map((entry, index) => ({ ...entry, color: VALUE_COLORS[index] ?? 'slide-green' })),
 )
 
-// The figures are the directory's and the currency list's own totals, so the
-// page cannot claim to compare more banks than it lists.
+// Live totals, so the page cannot claim more banks than it lists.
 const { data: directory } = await useApiData<OrganizationDirectory>(
   'about-directory-total',
   '/organizations',
@@ -58,8 +49,7 @@ useFindexSeo({
 
 <template>
   <div>
-    <!-- overflow-hidden here, unlike PageHero: this hero's own decorative
-         backdrop bleeds past the edge and would scroll the page sideways. -->
+    <!-- overflow-hidden, unlike PageHero: the backdrop bleeds past the edge. -->
     <section class="overflow-hidden border-b border-placeholder bg-primary/5">
       <div class="site-container grid grid-cols-1 items-center gap-12 py-20 lg:grid-cols-2">
         <div>
@@ -69,10 +59,9 @@ useFindexSeo({
           <p class="mt-4 max-w-md text-base leading-relaxed text-muted">{{ t('about.hero.subtitle') }}</p>
         </div>
 
-        <!-- The five things Findex compares, as a composition rather than a list. -->
+        <!-- The five things Findex compares. -->
         <div class="relative mx-auto w-full max-w-sm">
-          <!-- -inset-3 below sm: the column pads 16px on a phone, so a 24px
-               bleed on every side escapes the viewport and scrolls the page. -->
+          <!-- -inset-3 below sm, or the bleed escapes the phone's padding. -->
           <div class="absolute -inset-3 -z-10 rounded-[2rem] bg-slide-purple/20 sm:-inset-6" />
           <div class="grid grid-cols-2 gap-4">
             <div
@@ -141,8 +130,7 @@ useFindexSeo({
       </div>
     </section>
 
-    <!-- The old page offered account creation here. Accounts have not been
-         migrated, so this points at the comparison the copy is about. -->
+    <!-- Pointed at /rates until accounts are migrated. -->
     <section class="border-t border-placeholder bg-primary/5">
       <div class="site-container py-16 text-center">
         <h2 class="font-heading text-xl font-semibold text-ink">{{ t('about.cta.title') }}</h2>

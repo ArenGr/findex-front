@@ -1,21 +1,15 @@
 <script setup lang="ts">
 /**
- * The "why Findex" band, ported from the old application's trust-section
- * blade component: a decorative composition of the four things the site
- * compares, beside the claim and three figures backing it.
- *
- * The figures are real counts from the API, not written down here. A stat
- * that says "40 banks" while the directory lists twelve is worse than no
- * stat at all.
- */
+  * The "why Findex" band. Figures are live counts, not written down here - a
+  * stat that disagrees with the directory is worse than no stat.
+  */
 const props = defineProps<{ organizations: number, currencies: number }>()
 
 const { t } = useI18n()
 const localePath = useLocalePath()
 const pillarLabels = useMessages().values('about.hero.pillars')
 
-// Four of the five About pillars - mortgages is left out here because the
-// composition is a 2x2 grid, and it is the one already covered by "cards".
+// Four of the five About pillars: the composition is a 2x2 grid.
 const pillars = computed(() => [
   { label: pillarLabels.value[0], color: 'slide-green' },
   { label: pillarLabels.value[1], color: 'slide-blue' },
@@ -34,8 +28,7 @@ const stats = computed(() => [
   <section class="border-t border-placeholder bg-primary/5">
     <div class="site-container grid grid-cols-1 items-center gap-12 py-16 lg:grid-cols-2">
       <div class="relative mx-auto w-full max-w-sm">
-        <!-- -inset-3 below sm: the column pads 16px on a phone, so a 24px
-             bleed on every side escapes the viewport and scrolls the page. -->
+        <!-- -inset-3 below sm, or the bleed escapes the phone's padding. -->
         <div class="absolute -inset-3 -z-10 rounded-[2rem] bg-slide-purple/20 sm:-inset-6" />
         <div class="grid grid-cols-2 gap-4">
           <div
@@ -62,8 +55,7 @@ const stats = computed(() => [
         </h2>
         <p class="mt-4 max-w-xl text-sm leading-relaxed text-muted">{{ t('home.trust.body') }}</p>
 
-        <!-- Two columns below sm: three left each card too narrow, and a long
-             translated value ("Իրական ժամանակում") overflowed it. -->
+        <!-- Two columns below sm: three overflowed the longest translation. -->
         <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
           <div
             v-for="stat in stats"

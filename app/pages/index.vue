@@ -8,21 +8,14 @@ const { data: highlights } = await useApiData<RateHighlights>(
   '/rates/highlights',
 )
 
-/**
- * The four best-reviewed organizations, and the counts the trust band quotes.
- *
- * `rated=1` is what makes this a ranking rather than the first four rows of
- * the directory: without it an unreviewed organization with a null rating
- * sorts in among the reviewed ones.
- */
+/** rated=1 is what makes this a ranking rather than the first four rows. */
 const { data: topRated } = await useApiData<OrganizationDirectory>(
   'home-top-rated',
   '/organizations',
   () => ({ rated: 1, per_page: 4 }),
 )
 
-// The directory's own total, so the figure in the trust band cannot drift from
-// what the directory actually lists.
+// The directory's own total, so the trust band cannot drift from it.
 const { data: directory } = await useApiData<OrganizationDirectory>(
   'home-directory-total',
   '/organizations',

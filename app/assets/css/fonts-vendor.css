@@ -1,20 +1,7 @@
 /*
- * Montserrat (headings), Allerta Stencil (the logo wordmark), Caveat (the
- * travel page's script lines) and Manrope (the travel design system), taken
- * from Bunny Fonts and served from this app rather than from Bunny.
- *
- * Self-hosted for the same reason the old application self-hosted them after
- * its build: a stylesheet on another origin is a render-blocking request the
- * page cannot start until the DNS lookup and TLS handshake finish, and these
- * faces are used in the first thing painted. Only the woff2 is kept - the
- * woff doubles the payload for browsers nobody is on.
- *
- * font-display matches the old vite.config.js exactly: swap for the two text
- * families, optional for the two decorative ones, whose late arrival would
- * otherwise re-render the logo and the travel hero after paint.
- *
- * The metric-matched "<family> fallback" faces in fonts-fallbacks.css hold
- * the layout still until these land.
+ * Montserrat and Allerta Stencil, from Bunny Fonts but served from here - a
+ * stylesheet on another origin blocks the render on a DNS lookup and TLS
+ * handshake. woff2 only. font-display matches the old vite.config.js.
  */
 
 /* latin */

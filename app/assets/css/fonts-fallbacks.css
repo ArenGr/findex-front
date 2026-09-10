@@ -24,11 +24,8 @@
  * when a swap face arrives after first paint - measured at CLS 0.0005 on /ru,
  * against 0.11 before any of this work.
  *
- * These families are referenced from the @theme stacks in main.css. The
- * Manrope faces the old application also generated are left out here: the
- * travel design pack that uses that family has not been ported yet, and a
- * fallback for a family nothing declares is a face the browser can never
- * match.
+ * Referenced from the @theme stacks in main.css. Manrope is left out: the
+ * travel design pack has not been ported yet.
  */
 
 @font-face {
