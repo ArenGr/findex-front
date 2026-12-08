@@ -1,0 +1,47 @@
+/*
+ * Global base styles.
+ *
+ * Default typography, body styles and browser behavior.
+ */
+
+@layer base {
+  body {
+    @apply bg-surface text-body-text font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-ink;
+    text-wrap: balance;
+  }
+
+  /* Rates are read in columns. Digits must not jitter between rows. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  /*
+     * iOS Safari zooms in on a focused field under 16px.
+     * Only applies at mobile widths.
+     */
+  @media (width < 40rem) {
+
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+
+  /* Remove WebKit's default tap highlight. */
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}

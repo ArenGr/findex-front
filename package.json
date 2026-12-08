@@ -12,19 +12,31 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "nuxt": "^4.5.2",
+    "@nuxt/icon": "^2.6.3",
+    "nuxt": "^4.7.0",
     "vue": "^3.5.42",
     "vue-router": "^5.3.1"
   },
   "devDependencies": {
     "@nuxt/test-utils": "^4.3.2",
-    "@nuxtjs/i18n": "^10.6.0",
+    "@nuxtjs/i18n": "^10.7.0",
     "@tailwindcss/vite": "^4.3.3",
     "@vue/test-utils": "^2.5.0",
-    "happy-dom": "^20.14.0",
+    "happy-dom": "^21.0.4",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
     "vitest": "^5.0.0",
     "vue-tsc": "^3.3.11"
+  },
+  "overrides": {
+    "js-beautify": {
+      "glob": "^14.0.6"
+    },
+    "editorconfig": {
+      "minimatch": "^11.0.9"
+    },
+    "readdir-glob": {
+      "minimatch": "^11.0.9"
+    }
   }
 }

@@ -1,0 +1,139 @@
+/*
+ * Reusable UI components.
+ *
+ * Shared styles for buttons, form fields and cards.
+ */
+
+/* Base button */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  padding-inline: 1.25rem;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  text-align: center;
+
+  transition-property:
+    color, background-color, border-color, box-shadow, transform;
+
+  transition-duration: 200ms;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 30%, transparent);
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none;
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0ms;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+/* Primary button */
+@utility btn-primary {
+  background-color: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 1px 2px rgb(24 29 18 / 0.06);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px -6px color-mix(in oklab, var(--color-primary) 70%, transparent);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+/* Secondary button */
+@utility btn-secondary {
+  background-color: #fff;
+  color: var(--color-ink);
+  border: 1px solid var(--color-placeholder);
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background-color: color-mix(in oklab, var(--color-primary) 8%, #fff);
+    color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px -8px rgb(24 29 18 / 0.28);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+/* Ghost button */
+@utility btn-ghost {
+  color: var(--color-primary);
+  padding-inline: 0;
+  min-height: 0;
+
+  &:hover:not(:disabled) {
+    text-decoration-line: underline;
+  }
+}
+
+/* Shared form field */
+@utility field {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border-muted);
+  background-color: #fff;
+  padding-inline: 1rem;
+  padding-block: 0.625rem;
+  font-size: 0.875rem;
+  color: var(--color-ink);
+
+  transition-property: color, background-color, border-color, box-shadow;
+
+  transition-duration: 200ms;
+
+  &::placeholder {
+    color: color-mix(in oklab, var(--color-subtle) 75%, transparent);
+  }
+
+  &:hover:not(:disabled):not(:focus) {
+    border-color: color-mix(in oklab,
+        var(--color-primary) 55%,
+        var(--color-border-muted));
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 18%, transparent);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    background-color: color-mix(in oklab, var(--color-placeholder) 25%, #fff);
+    opacity: 0.7;
+  }
+}
+
+/* Shared content card */
+@utility card-surface {
+  border-radius: 1.5rem;
+  border: 1px solid var(--color-placeholder);
+  background-color: #fff;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 0.05);
+}

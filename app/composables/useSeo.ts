@@ -7,14 +7,14 @@
  * visibly does not.
  */
 export function useFindexSeo(options: {
-  title: string
-  description: string
+  title: string;
+  description: string;
   /** Path without a locale prefix, e.g. '/rates/usd'. */
-  path: string
-  image?: string
+  path: string;
+  image?: string;
   /** Private or duplicated pages. Defaults to indexable. */
-  noindex?: boolean
-  type?: 'website' | 'article'
+  noindex?: boolean;
+  type?: "website" | "article";
   /**
    * Force the canonical to one locale, for content that exists in a single
    * language whatever prefix it is reached under.
@@ -24,37 +24,37 @@ export function useFindexSeo(options: {
    * same words three times. Pointing all three at the language it was actually
    * written in is the difference between one page and two duplicates.
    */
-  canonicalLocale?: string
+  canonicalLocale?: string;
   /**
    * Suppress the hreflang set for content with no translations. Claiming an
    * English alternate for an article that only exists in Armenian tells a
    * crawler to expect a translation it will never find.
    */
-  alternates?: boolean
+  alternates?: boolean;
 }) {
-  const config = useRuntimeConfig()
-  const { locale, locales } = useI18n()
-  const site = config.public.siteUrl
+  const config = useRuntimeConfig();
+  const { locale, locales } = useI18n();
+  const site = config.public.siteUrl;
 
-  const url = `${site}/${locale.value}${options.path}`
-  const canonical = `${site}/${options.canonicalLocale ?? locale.value}${options.path}`
-  const image = options.image ?? `${site}/og-default.png`
+  const url = `${site}/${locale.value}${options.path}`;
+  const canonical = `${site}/${options.canonicalLocale ?? locale.value}${options.path}`;
+  const image = options.image ?? `${site}/og-default.png`;
 
   useSeoMeta({
     title: options.title,
     description: options.description,
     ogTitle: options.title,
     ogDescription: options.description,
-    ogType: options.type ?? 'website',
+    ogType: options.type ?? "website",
     ogUrl: url,
     ogImage: image,
-    ogSiteName: 'Findex',
-    twitterCard: 'summary_large_image',
+    ogSiteName: "Findex",
+    twitterCard: "summary_large_image",
     twitterTitle: options.title,
     twitterDescription: options.description,
     twitterImage: image,
-    robots: options.noindex ? 'noindex, nofollow' : 'index, follow',
-  })
+    robots: options.noindex ? "noindex, nofollow" : "index, follow",
+  });
 
   useHead({
     link: [
@@ -65,21 +65,25 @@ export function useFindexSeo(options: {
        * content. Single-language content points every prefix at its own
        * language instead; see canonicalLocale.
        */
-      { rel: 'canonical', href: canonical },
+      { rel: "canonical", href: canonical },
 
       // Reproduces what the old layout built by hand, including x-default.
       ...(options.alternates === false
         ? []
         : [
-            ...locales.value.map(l => ({
-              rel: 'alternate',
-              hreflang: typeof l === 'string' ? l : l.language ?? l.code,
-              href: `${site}/${typeof l === 'string' ? l : l.code}${options.path}`,
-            })),
-            { rel: 'alternate', hreflang: 'x-default', href: `${site}/hy${options.path}` },
-          ]),
+          ...locales.value.map((l) => ({
+            rel: "alternate",
+            hreflang: typeof l === "string" ? l : (l.language ?? l.code),
+            href: `${site}/${typeof l === "string" ? l : l.code}${options.path}`,
+          })),
+          {
+            rel: "alternate",
+            hreflang: "x-default",
+            href: `${site}/hy${options.path}`,
+          },
+        ]),
     ],
-  })
+  });
 }
 
 /**
@@ -90,9 +94,9 @@ export function useJsonLd(schema: Record<string, unknown>) {
   useHead({
     script: [
       {
-        type: 'application/ld+json',
+        type: "application/ld+json",
         innerHTML: JSON.stringify(schema),
       },
     ],
-  })
+  });
 }

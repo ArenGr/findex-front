@@ -1,22 +1,26 @@
 /**
-  * Closes a menu when the next pointer press lands outside it. pointerdown,
-  * not click, so a press starting outside still closes it.
-  */
+ * Closes a menu when the next pointer press lands outside it. pointerdown,
+ * not click, so a press starting outside still closes it.
+ */
 export function useClickOutside(
   element: Ref<HTMLElement | null>,
   onOutside: () => void,
 ) {
   if (import.meta.server) {
-    return
+    return;
   }
 
   const handle = (event: PointerEvent) => {
-    const target = event.target
-    if (element.value && target instanceof Node && !element.value.contains(target)) {
-      onOutside()
+    const target = event.target;
+    if (
+      element.value &&
+      target instanceof Node &&
+      !element.value.contains(target)
+    ) {
+      onOutside();
     }
-  }
+  };
 
-  onMounted(() => document.addEventListener('pointerdown', handle))
-  onBeforeUnmount(() => document.removeEventListener('pointerdown', handle))
+  onMounted(() => document.addEventListener("pointerdown", handle));
+  onBeforeUnmount(() => document.removeEventListener("pointerdown", handle));
 }

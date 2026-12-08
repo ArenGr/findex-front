@@ -8,11 +8,14 @@
  * writer dashboard into an injection surface for the sake of formatting
  * nobody has asked for.
  */
-const props = defineProps<{ body: string }>()
+const props = defineProps<{ body: string }>();
 
 const paragraphs = computed(() =>
-  props.body.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean),
-)
+  props.body
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean),
+);
 </script>
 
 <template>

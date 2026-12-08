@@ -93,6 +93,8 @@ describe('translations', () => {
         .map(o => `travel.budget_band.${o}`),
       ...[1, 2, 3].flatMap(n => [`travel.step_title_${n}`, `travel.how_${n}_title`, `travel.how_${n}_body`]),
       ...['free', 'once', 'compare'].map(o => `travel.hero_point_${o}`),
+      ...['free', 'same', 'private'].map(o => `insurance.hero_point_${o}`),
+      ...[1, 2, 3].flatMap(n => [`insurance.how_${n}_title`, `insurance.how_${n}_body`]),
       'travel.hotel.any', 'travel.hotel.stars',
       ...['15m', '30m', '1h'].map(w => `exchange.window.${w}`),
       'exchange.office_buying', 'exchange.office_selling',

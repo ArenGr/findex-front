@@ -1,0 +1,82 @@
+/*
+ * The Findex design system.
+ */
+@theme {
+    /* Typography */
+    --font-sans:
+        "FreeSans", "FreeSans fallback", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+
+    --font-heading: "Montserrat", "Montserrat fallback", var(--font-sans);
+    --font-logo: "Allerta Stencil", "Allerta Stencil fallback", var(--font-sans);
+    --font-numeric: ui-monospace, "SF Mono", Menlo, monospace;
+
+    /* Brand */
+    --color-primary: #607e34;
+    --color-primary-dark: #4c6529;
+    --color-accent-yellow: #f1cb40;
+    --color-accent-blue: #005fb9;
+    --color-accent-blue-dark: #004a91;
+    --color-accent-red: #ba1a1a;
+
+    /* Hero slide accents */
+    --color-slide-green: #607e34;
+    --color-slide-blue: #87b8f5;
+    --color-slide-yellow: #f8d97e;
+    --color-slide-pink: #feb2b9;
+    --color-slide-purple: #dcb0e9;
+    --color-slide-green-pastel: #dfe5d6;
+
+    /* Services grid */
+    --color-currency-tint: #eaf3ff;
+    --color-currency-line: #c7ddf7;
+    --color-cards-tint: #ecf7ef;
+    --color-cards-line: #cbe7d1;
+    --color-insurance-tint: #fff8e8;
+    --color-insurance-line: #f1e1a6;
+    --color-travel-tint: #eef5ff;
+    --color-travel-line: #c9dbf8;
+
+    /* Neutrals */
+    --color-ink: #161515;
+    --color-body-text: #262626;
+    --color-muted: #676767;
+    --color-subtle: #a6a6a6;
+    --color-border-muted: #b3b3b3;
+    --color-border-subtle: #e2e3db;
+    --color-placeholder: #d9d9d9;
+    --color-surface: #ffffff;
+    --color-surface-alt: #f9faf1;
+    --color-surface-container: #eeeee6;
+    --color-surface-container-low: #f4f4eb;
+
+    /* Typography scale */
+    --text-xs: 0.9375rem;
+    --text-xs--line-height: 1.25rem;
+
+    --text-sm: 1rem;
+    --text-sm--line-height: 1.5rem;
+
+    --text-base: 1.125rem;
+    --text-base--line-height: 1.75rem;
+
+    --text-lg: 1.25rem;
+    --text-lg--line-height: 1.875rem;
+
+    --text-xl: 1.4375rem;
+    --text-xl--line-height: 2rem;
+
+    --text-2xl: 1.75rem;
+    --text-2xl--line-height: 2.25rem;
+
+    --text-3xl: 2.125rem;
+    --text-3xl--line-height: 2.5rem;
+
+    --text-4xl: 2.5rem;
+    --text-4xl--line-height: 2.75rem;
+
+    /* Layout */
+    --container-findex: 80rem;
+    --radius-card: 0.75rem;
+}

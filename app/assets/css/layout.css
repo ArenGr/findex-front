@@ -1,0 +1,25 @@
+/*
+ * Shared layout utilities.
+ *
+ * Consistent page width and horizontal gutters.
+ */
+
+/*
+ * The site's main content column.
+ *
+ * Maximum width: 1360px.
+ * Gutters increase with viewport width.
+ */
+@utility site-container {
+  margin-inline: auto;
+  max-width: 1360px;
+  padding-inline: 1rem;
+
+  @media (width >=40rem) {
+    padding-inline: 1.5rem;
+  }
+
+  @media (width >=64rem) {
+    padding-inline: 2.5rem;
+  }
+}
