@@ -25,7 +25,7 @@ function updateOpen(value: boolean) {
     <template #trigger="{ open, toggle }">
       <button
         type="button"
-        class="flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-primary"
+        class="flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-primary cursor-pointer"
         :class="isActive(item.url) && 'text-primary'"
         :aria-expanded="open"
         :aria-controls="`desktop-menu-${item.slug}`"

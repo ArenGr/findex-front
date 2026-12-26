@@ -48,7 +48,7 @@ export function useHeaderNavigation() {
       .filter((item) => item.type === "link" || item.groups.length > 0);
   });
 
-  function isActive(prefix: string): boolean {
+  function isRouteActive(prefix: string): boolean {
     const normalizePath = (path: string) =>
       path.replace(/^\/[a-z]{2}(?=\/|$)/, "") || "/";
 
@@ -63,6 +63,6 @@ export function useHeaderNavigation() {
 
   return {
     navigationItems,
-    isActive,
+    isRouteActive,
   };
 }

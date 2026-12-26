@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { navigationItems, isActive } = useHeaderNavigation();
+const { navigationItems, isRouteActive } = useHeaderNavigation();
 const { user, isSignedIn, logout } = useAuth();
 
 const localePath = useLocalePath();
@@ -35,7 +35,7 @@ async function handleSignOut() {
       <AppLogo />
 
       <!-- Desktop navigation -->
-      <HeaderDesktopNavigation :items="navigationItems" :is-active="isActive" />
+      <HeaderDesktopNavigation :items="navigationItems" :is-route-active="isRouteActive" />
 
       <!-- Header actions -->
       <div class="flex items-center gap-5">
@@ -56,14 +56,14 @@ async function handleSignOut() {
             :to="localePath('/login')"
             class="text-sm text-ink transition-colors hover:text-primary"
           >
-            {{ $t("common.login") }}
+            {{ $t("auth.login_title") }}
           </NuxtLink>
 
           <NuxtLink
             :to="localePath('/register')"
             class="btn btn-secondary hidden sm:flex"
           >
-            {{ $t("common.register") }}
+            {{ $t("auth.register_title") }}
           </NuxtLink>
         </template>
       </div>

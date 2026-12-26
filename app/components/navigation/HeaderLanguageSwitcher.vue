@@ -1,18 +1,14 @@
 <script setup lang="ts">
+import { LOCALES } from "~/constants/locales";
+
 const { locale } = useI18n();
 const switchLocalePath = useSwitchLocalePath();
 
 const menu = ref<HTMLElement | null>(null);
 const isOpen = ref(false);
 
-const locales = [
-  { code: "hy", flag: "🇦🇲", native: "Հայերեն" },
-  { code: "en", flag: "🇺🇸", native: "English" },
-  { code: "ru", flag: "🇷🇺", native: "Русский" },
-] as const;
-
 const currentLocale = computed(
-  () => locales.find((item) => item.code === locale.value) ?? locales[0],
+  () => LOCALES.find((item) => item.code === locale.value) ?? LOCALES[0],
 );
 
 function toggleMenu() {
@@ -26,7 +22,6 @@ function closeMenu() {
 useClickOutside(menu, closeMenu);
 
 const route = useRoute();
-
 watch(() => route.fullPath, closeMenu);
 </script>
 
@@ -35,15 +30,17 @@ watch(() => route.fullPath, closeMenu);
     <!-- Trigger -->
     <button
       type="button"
-      class="flex items-center gap-1.5 text-sm text-ink transition-colors hover:text-primary"
+      class="flex cursor-pointer items-center gap-1.5 text-sm text-ink transition-colors hover:text-primary"
       :aria-expanded="isOpen"
       aria-haspopup="true"
       aria-controls="header-language-menu"
       :aria-label="`Language: ${currentLocale.native}`"
       @click="toggleMenu"
     >
-      <span class="text-base leading-none" aria-hidden="true">
-        {{ currentLocale.flag }}
+      <CountryFlag :country="currentLocale.country" />
+
+      <span class="uppercase">
+        {{ currentLocale.code }}
       </span>
 
       <Icon
@@ -58,22 +55,32 @@ watch(() => route.fullPath, closeMenu);
     <div
       v-if="isOpen"
       id="header-language-menu"
-      class="absolute top-full right-0 z-20 mt-3 w-14 rounded-md border border-placeholder bg-white py-2 shadow-lg"
+      class="absolute top-full right-0 z-20 mt-3 w-44 overflow-hidden rounded-xl border border-placeholder bg-white py-1 shadow-lg"
     >
       <NuxtLink
-        v-for="item in locales"
+        v-for="item in LOCALES"
         :key="item.code"
         :to="switchLocalePath(item.code)"
-        class="flex items-center justify-center px-4 py-2 text-base transition-colors hover:bg-primary/5"
-        :class="
-          item.code === locale &&
-          'bg-primary/5 ring-1 ring-primary/30 ring-inset'
-        "
-        :aria-label="item.native"
+        class="flex items-center gap-3 px-4 py-3 text-sm transition-colors hover:bg-primary/5"
+        :class="{
+          'bg-primary/5 text-primary': item.code === locale,
+          'text-ink': item.code !== locale,
+        }"
         :aria-current="item.code === locale ? 'page' : undefined"
         @click="closeMenu"
       >
-        <span aria-hidden="true">{{ item.flag }}</span>
+        <CountryFlag :country="item.country" />
+
+        <span class="flex-1">
+          {{ item.native }}
+        </span>
+
+        <Icon
+          v-if="item.code === locale"
+          name="lucide:check"
+          class="size-3.5 text-primary"
+          aria-hidden="true"
+        />
       </NuxtLink>
     </div>
   </div>

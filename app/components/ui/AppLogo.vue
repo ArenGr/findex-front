@@ -1,31 +1,17 @@
 <script setup lang="ts">
-withDefaults(
-  defineProps<{
-    size?: "sm" | "md" | "lg";
-  }>(),
-  {
-    size: "md",
-  },
-);
-
 const localePath = useLocalePath();
-
-const sizes = {
-  sm: "h-6",
-  md: "h-8",
-  lg: "h-10",
-};
 </script>
+
 <template>
   <NuxtLink
     :to="localePath('/')"
-    class="flex h-8 w-30.25 shrink-0 items-center"
+    class="inline-flex w-fit shrink-0"
     aria-label="Findex home"
   >
     <img
       src="/images/logo/logo.png"
       alt="Findex"
-      :class="[sizes[size], 'w-auto']"
+      class="h-4 w-auto sm:h-6 lg:h-8"
     />
   </NuxtLink>
 </template>

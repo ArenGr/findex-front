@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import type { NavigationItem } from "~/types/navigation";
 
-defineProps<{
-  items: NavigationItem[];
-  isActive: (url: string) => boolean;
-}>();
+defineProps<{ items: NavigationItem[]; isRouteActive: (url: string) => boolean }>();
+
+const route = useRoute();
 
 const openDropdown = ref<string | null>(null);
 
@@ -15,8 +14,6 @@ function setDropdown(slug: string, open: boolean) {
 function closeDropdown() {
   openDropdown.value = null;
 }
-
-const route = useRoute();
 
 watch(() => route.fullPath, closeDropdown);
 </script>
@@ -32,11 +29,10 @@ watch(() => route.fullPath, closeDropdown);
         v-if="item.type === 'link'"
         :to="item.url"
         class="flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-primary"
-        :class="isActive(item.url) && 'text-primary'"
-        :aria-current="isActive(item.url) ? 'page' : undefined"
+        :class="{ 'text-primary': isRouteActive(item.url) }"
+        :aria-current="isRouteActive(item.url) ? 'page' : undefined"
       >
         <NavIcon v-if="item.icon" :name="item.icon" />
-
         {{ item.label }}
       </NuxtLink>
 
@@ -45,7 +41,7 @@ watch(() => route.fullPath, closeDropdown);
         v-else
         :item="item"
         :open="openDropdown === item.slug"
-        :is-active="isActive"
+        :is-active="isRouteActive"
         @update:open="setDropdown(item.slug, $event)"
       />
     </template>

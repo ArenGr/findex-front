@@ -1040,5 +1040,10 @@
     "verify_resend": "Send a new link",
     "registered_heading": "Check your email",
     "registered_body": "We sent a confirmation link to {email}. Open it to finish setting up your account."
+  },
+  "languages": {
+    "hy": "Armenian",
+    "en": "English",
+    "ru": "Russian"
   }
 }
